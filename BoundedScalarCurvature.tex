@@ -1,0 +1,1921 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,enumitem,mathrsfs}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\id}{id}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\pa}{\mathbf a}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\rad}{\mathfrak r}
+\newcommand{\wt}{\varpi}
+\newcommand{\wo}{\widehat\varpi}
+\newcommand{\sz}{\mathsf Z}
+\newcommand{\su}{\mathsf U}
+\newcommand{\shp}{\mathcal A}
+\newcommand{\er}{\mathcal E}
+\newcommand{\lin}{\mathscr L}
+\newcommand{\pr}{\mathsf P}
+\newcommand{\col}{\mathsf B}
+\newcommand{\cp}{\mathsf J}
+\newcommand{\com}{\mathsf S}
+\newcommand{\nonl}{\mathcal N}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\un}{\mathcal U}
+\newcommand{\fn}{\mathcal F}
+\newcommand{\cq}{\mathsf Q}
+\newcommand{\cv}{\mathsf V}
+\newcommand{\cdl}{\mathsf D}
+\newcommand{\cm}{\mathsf M}
+\newcommand{\lie}{\mathcal L}
+\newcommand{\hl}{\Delta_{\mathrm L}}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{definition}
+\newtheorem{setting}[lemma]{Setting}
+\numberwithin{equation}{section}
+\pagestyle{plain}
+\setlist{nosep}
+\setlength{\emergencystretch}{2em}
+\title{Ricci flows with bounded scalar curvature and finite-time singularities}
+\author{}
+\date{}
+\allowdisplaybreaks[2]
+\begin{document}
+\maketitle
+\section{Theorems and conventions}
+
+\begin{theoremA}
+There exist a closed five-manifold $N$, a finite $T_*>0$ and a smooth Ricci flow on $N$
+with maximal time interval $[0,T_*)$ such that
+\[
+ \sup_{N\times[0,T_*)}|R|<\infty,\qquad
+ \lim_{t\uparrow T_*}\max_N|\Rm|=\infty .
+\]
+For every $n\ge5$ the product with a fixed flat torus $\TT^{n-5}$ has the same properties.
+\end{theoremA}
+
+The manifold $N$ is obtained from $S^1\times(\TT^4/\{\pm1\})$ by replacing transverse
+disk neighborhoods of the sixteen singular circles by identical disk bundles in the
+Eguchi--Hanson resolution, with the angular identifications of Setting~\ref{caps} at time zero.
+
+\begin{theoremB}
+For every $n\ge10$ the closed manifold $M=S^6\times S^4\times\TT^{n-10}$ admits a smooth
+Ricci flow $g(t)$ on the maximal interval $[0,1)$ such that
+\[
+ \sup_{M\times[0,1)}|R|\le1,\qquad
+ \max_M|\Rm(g(t))|\ge\frac8{21}(1-t)^{-2}.
+\]
+\end{theoremB}
+
+We use $\partial_tg=-2\Ric$, $\Delta=\tr\nabla^2$, full tensor norms and
+$(\mathcal R\omega)_{ij}=R_{ijkl}\omega_{kl}/2$ in orthonormal frames, with
+$R_{ijij}$ the sectional curvature for $i\ne j$. Here $R$ is scalar curvature.
+The maximal time is the supremum of the times of smooth existence from the initial metric;
+$S(t),K(t)$ are the maxima of $|R|,|\Rm|$ on the manifold times $[0,t]$.
+We take $\TT^0$ to be a point. Positive constants $c,C$ may change and depend only on the
+fixed geometry, charts, exponents and indicated bounds, not on parameters tending to zero;
+indices may specify additional dependence. We write $\asymp$ for two-sided bounds of this kind.
+
+\section{The two periods}
+\subsection{Terminal values}
+On $\RR/(2\pi\mathbb Z)$ put $T_1=2^{-6800}$, $\bb=(2(1-\cos z)+T_1-t)^{1/2}$.
+Let $\xi$ solve the heat equation with terminal value
+$((1-\cos z)^8,\sin z(1-\cos z)^8)$, multiplying each frequency $j$ by
+$e^{j^2(T_1-t)}$. For $0\le t<T_1$,
+\begin{equation}\label{period}
+ 2^{-6500}\bb^{17}\le |\xi|\le 2^{600}\bb^{16},\qquad
+ |\partial_z^i\partial_t^j\xi|\le C_{ij}\bb^{16-i-2j}.
+\end{equation}
+Indeed, for $|z|\le\pi$ set $\varrho=(z^2+T_1-t)^{1/2}\in[\bb,2\bb]$,
+$\mathfrak x=z/\varrho$, $s'=(T_1-t)/\varrho^2$. The leading terms are $\varrho^m \mathfrak h_m(\mathfrak x,s')/256$,
+$m=16,17$, where
+\[
+ \mathfrak h_m(\mathfrak x,s')=\sum_{j\le m/2}\frac{m!(-s')^j(\mathfrak x)^{m-2j}}{j!(m-2j)!}\quad(j\ge0).
+\]
+The coefficient of $z^i(T_1-t)^j$ is $(-1)^j/(i!j!)$ times the terminal derivative of
+order $i+2j$. Each component has Fourier coefficient sum in absolute value at most $2^8$
+and frequencies at most nine. For $\varrho\le1$ the remainder is at most
+$2^8e^{90}\varrho^{m+1}\le2^{188}\varrho^{m+1}$. Differentiation costs $9^{i+2j}$ before
+summation and lowers the order by at most $i+2j$; off this ball $\bb\ge1/2$.
+Thus $C_{ij}=2^{599}$ suffices through parabolic order sixteen.
+
+For $s'\le2^{-12}$, $(\mathfrak x)^{16}\ge1-8s'$ and the other terms of $\mathfrak h_{16}$ sum in absolute
+value to at most $\sum_{j\ge1}(256s')^j\le1/15$. Otherwise apply
+$\mathfrak h_{m+1}=\mathfrak x\mathfrak h_m-2ms'\mathfrak h_{m-1}$ backwards. Each of sixteen steps to $\mathfrak h_0=1$ costs at most
+$2^{12}$ in the maximum norm. Thus $\max(|\mathfrak h_{16}|,|\mathfrak h_{17}|)\ge2^{-192}$.
+Dividing by the respective leading powers gives $|\xi|\ge2^{-201}\varrho^{17}$ for
+$\varrho\le2^{-400}$. Otherwise $|z|>2^{-401}$; the first terminal value is at least
+$2^{-6440}$ by $1-\cos z\ge z^2/8$. Its time derivative has absolute value at most
+$2^8\cdot81e^{81}<2^{177}$, so it stays above $2^{-6441}$. Use $\bb<4$.
+
+\subsection{The fiber pairing}
+On the resolution $X$ of $\RR^4/\{\pm1\}$ use the round link coframe $\alpha_i$ of
+\cite[\S2]{BK}, the imaginary components of $dp\,p^{-1}$ for a unit quaternion $p$.
+Its dual fields satisfy $[V_1,V_2]=-2V_3$ cyclically. For a nonzero vector
+$\pa=\mu(\cos\psi,\sin\psi)$, called the \emph{period}, take $\mu=|\pa|$ and
+$\lambda=\sqrt\mu$, the parameter $\varepsilon$ of \cite[\S2]{BK}. Set
+\begin{equation}\label{eh}
+ D=(\mu^2+r^4)^{1/2},\quad
+ h_\mu=\frac{r^2}D(dr^2+r^2\alpha_1^2)+D(\alpha_2^2+\alpha_3^2),\qquad
+ \mathfrak y_2=\frac{r^2}{2D}V_2 .
+\end{equation}
+Here $r$ is the transverse Euclidean radius; $h_{\mu=1}$ denotes the unit-scale metric. The Ricci-flat metric pulls back under
+$r=\lambda y$ to $\mu h_{\mu=1}$; its volume is $r^3dr$ times round link measure of mass $\pi^2$.
+The zero section, or \emph{bolt}, has metric $\mu$ times its unit-scale metric.
+The normal disk angle is twice the Hopf angle of period $\pi$ and its radius is $r^2$.
+In a connection lift of a local frame, $r^2V_2,r^2V_3$ have linear disk coefficients,
+so both extend smoothly.
+
+For a smooth period depending on $(z,t)$ take the lifts
+$\sz=\partial_z+\psi_z\mathfrak y_2$, $\su=\partial_t+\psi_t\mathfrak y_2$.
+Give $\sz$ unit length orthogonal to $h_\mu$, obtaining $G$. Write $D_z,D_t$ for Lie
+differentiation of vertical tensors along the lifts, including ordinary time differentiation.
+Set $\shp=h_\mu^{-1}D_z h_\mu$, $\er=\lie_{\su}G+2\Ric_G$. The tensors
+$o_1=\mu\partial_\mu h_\mu$, $o_i=\lie_{\mathfrak y_i}h_\mu$, $i=2,3$, with
+$\mathfrak y_3=r^2 V_3/(2D)$, are the tensors $o_{i,\lambda}$ of
+\cite[formulas preceding Proposition~2.1 and Proposition~2.1(i)--(iii)]{BK};
+they are trace-free, divergence-free and annihilated by the fiber Lichnerowicz Laplacian.
+Put $\mathcal K_i=h_\mu^{-1}o_i/\mu$. In the orthonormal frame obtained from
+$(\partial_r,V_1,V_2,V_3)$ the first is $\mu D^{-2}\diag(-1,-1,1,1)$, while the others
+have two disjoint pairs of off-diagonal entries of modulus $\mu D^{-2}$ each. Hence
+\begin{equation}\label{modes}
+ |\mathcal K_i|=2\mu/D^2,\qquad \int_X\tr(\mathcal K_i\mathcal K_j)\,d\mu_{h_\mu}=\pi^2\delta_{ij},
+\end{equation}
+since $4\mu^2\int_0^\infty r^3D^{-4}dr=1$.
+
+The slices are minimal with shape operator $\shp/2$ and $\sz$ is geodesic.
+Gauss and Codazzi give vertical Ricci endomorphism $-D_z\shp/2$, mixed Ricci zero
+and normal Ricci $-\tr(\shp^2)/4$. Writing a subscript $V$ for vertical restriction,
+commutation of the lifts gives
+\begin{equation}\label{defect}
+\begin{aligned}
+ \er_V&=D_t h_\mu-h_\mu D_z\shp, &\er(\sz,\sz)&=-\tr(\shp^2)/2,\\
+ \er(\sz,\cdot)|_V&=(\mu_z\psi_t-\mu_t\psi_z)h_\mu(\partial_\mu\mathfrak y_2,\cdot).
+\end{aligned}
+\end{equation}
+The pairing on the complete fiber gives the equation for the period.
+\begin{lemma}\label{pairing}
+For the smooth nonzero period and metric of \eqref{eh}--\eqref{defect}, if $\mathsf O_\psi$
+is rotation through $\psi$, then
+\begin{equation}\label{heatpair}
+ \mathsf O_\psi\left(\int_X\tr(h_\mu^{-1}\er_V \mathcal K_i)\,d\mu_{h_\mu}\right)_{i=1,2}
+ =\pi^2(\pa_t-\pa_{zz}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $\mathsf T_1=\partial_\mu$, $\mathsf T_2=\partial_\psi+\lie_{\mathfrak y_2}$, $\mathfrak j_i=h_\mu^{-1}\mathsf T_i h_\mu$.
+Their pairing matrix is $\mathsf I=\pi^2(d\mu^2+\mu^2d\psi^2)$. For
+$\mathsf C_{jil}=\int_X\tr(\mathfrak j_j\mathsf T_i\mathfrak j_l)\,d\mu_{h_\mu}$ one has
+$\partial_i\mathsf I_{jl}=\mathsf C_{jil}+\mathsf C_{lij}$ by fixed volume and zero angular divergence.
+Also $\mathsf C_{jil}=\mathsf C_{jli}$: the difference involves a skew commutator and the metric Lie
+derivative along $\pm\partial_\mu\mathfrak y_2$ with an index raised. The latter pairs to
+zero by divergence freedom; the field is smooth and $O(r^{-3})$ at infinity, the test is
+$O(r^{-4})$ and the area $O(r^3)$. Thus $\mathsf C_{jil}$ are the Christoffel symbols of the
+first kind of $\mathsf I$. Pairing \eqref{defect} with $\mathfrak j_j$ gives the covariant heat operator
+lowered by $\mathsf I$. Divide the second entry by $\mu$ and rotate.
+\end{proof}
+
+\subsection{Resolution of the circles}
+\begin{setting}\label{caps}
+For $x\ge2$ define
+\begin{equation}\label{large}
+\begin{gathered}
+ \Phi(x)=2^{2^{(x+2)^{2^{20000}}}},\quad \mathsf H=2^{2^{20}},\quad
+ \mathsf E=\Phi(\mathsf H),\quad c_*=2^{-\mathsf E},\\
+ \cv=\Phi(c_*^{-1}+\mathsf H),\qquad \cq=\Phi^{\circ5}(\cv).
+\end{gathered}
+\end{equation}
+The superscript $\circ j$ means $j$ compositions. Take $0<\delta\le2^{-\cq}$,
+$\pa_0=\delta\xi$, $\rad=c_*\bb^3$. Write $\pa_0=|\pa_0|(\cos\psi_0,\sin\psi_0)$
+with phase modulo $2\pi$. The constants in \eqref{large} are independent of $\delta$. Use a smooth increasing transition on $[0,1]$
+constant near both ends, obtained by convolving the unit step with sixteen uniform
+probability densities on $[0,1/32]$ and one smooth probability density supported there,
+then translating by $1/8$. Derivatives through order sixteen are bounded by $64^{16}$
+by differencing. Rescale or reverse this transition for the cutoffs below.
+
+In $S^1\times((\RR^4/\mathbb Z^4)/\{\pm1\})$ use the disjoint transverse disks of
+radius $1/8$ at the sixteen half-lattice points. Insert the corresponding disks of $X$.
+Pass from inner to flat angles by $\exp(-\psi V_2/2)$, single valued since
+$\exp(\pi V_2)=-1$ on the cover. Use $\psi_0(z,0)$ for the transition defining $N$.
+The change $\psi_0(z,t)-\psi_0(z,0)$ has a periodic real lift by integration of
+$\partial_t\psi_0$; cutting it off to
+zero near the bolt and keeping it on the fixed outer collar identifies the later bundles
+with the initial one.
+
+Use \eqref{eh} and its lifts through $2\rad$. In flat coordinates let $h'_\mu$ be the
+rotated fiber metric, $h_0$ Euclidean, $\mathfrak y'=(r^2/D-1)V_2/2$. With
+$\chi_0(r/\rad)$ equal to one through $2$ and zero from $3$ on, use
+$h_0+\chi_0(h'_\mu-h_0)$ and replace $\mathfrak y_2$ in the lifts by $\chi_0\mathfrak y'$.
+Keep $\sz$ unit orthogonal. This is flat outside $3\rad<192c_*<1/8$.
+
+Require invariance under the half-lattice translations, $\exp(\pi V_2/2)$ and right
+multiplication by $\mathbf i,\mathbf j$. The latter three are signed permutations.
+The first rotation changes the coframe signs by $(-,+,-)$ and extends by conjugation
+on the normal disks. After a translation fixing the chosen center it negates $\mathcal K_3$ and
+fixes $\mathcal K_1,\mathcal K_2$. The right actions preserve the coframe, commute with the gluing and
+preserve the Hopf action, hence extend and fix all three tests. We may again compose
+with translations at each center. In particular invariant tensors have zero third pairing.
+\end{setting}
+
+\section{The tensor equation}
+\subsection{Norms and identifications}
+\begin{setting}\label{norms}
+In Setting~\ref{caps} put
+\begin{equation}\label{weights}
+\begin{gathered}
+ d_1=3/4,\quad \ell=139/8,\quad p_0=33/2,\quad \alpha=1/128,\quad \kappa=2^{-16},\\
+ \sigma=\sqrt D,\qquad \wt=\bb^\ell\sigma^{-d_1},\qquad
+ \wo=(\bb+r)^\ell r^{-d_1},\qquad \wt_0=\bb^\ell\lambda^{-d_1}.
+\end{gathered}
+\end{equation}
+Use the reference period $\pa_0$ in \eqref{weights} for norms. At centers $r\le\rad/2$ take scale $\sigma$
+and weight $\wt$; at $r\ge\rad/4$ take scale $r$ and weight $\wo$, with $r$ distance
+to the nearest center. Use inner charts up to $\rad$ for cap estimates. Divide lengths
+by the scale, time by its square, and take component norms on backward
+cylinders of radius $\kappa$, truncated at zero. Write $C^\alpha$ for parabolic
+$C^{\alpha,\alpha/2}$, $C^{2+\alpha}$ for $C^{2+\alpha,1+\alpha/2}$.
+A subscript $s$ on either local base norm denotes the unweighted norm
+on a backward cylinder of radius $\kappa s$, truncated at time zero,
+in coordinates scaled by $s,s^2$.
+The norms $\xx_2,\yy_0$ are the suprema of the local $C^{2+\alpha},C^\alpha$ norms
+divided respectively by the weight and by the weight over the scale squared.
+For the circle norms $\un,\fn$ use the same orders at scale $\bb$, dividing by
+$\bb^{p_0+2},\bb^{p_0}$ respectively. These spaces are complete by local completeness.
+The tensor spaces are for symmetric covariant two-tensors and the circle spaces for
+$\RR^2$-valued functions on $0\le t<T_1$. A restriction on cap centers uses the inner
+charts with those centers, taking norms on their cylinders in the given domain.
+
+Allow $\pa=\pa_0+v_1$, $\|v_1\|_{\un}\le\delta^{5/4}$. Write
+$\kappa_1=\|\pa-\widehat{\pa}\|_{\un}/\delta$ for two such periods. In inner coordinates
+identify the reference bundle with that of $\pa$ by rotation through
+$\chi_1(r/\rad)(\psi-\psi_0)V_2/2$, with $\chi_1=0$ through $1/8$ and one from $1/4$.
+Use the small real branch of the difference. This identification is the identity farther
+out in flat coordinates. Pull back both lifts and the metric. Represent tensors by
+evaluation on $w_\parallel\sz+W$, $w_\parallel\in\RR$, with $W\in\ker dz$ in fixed vertical coordinates.
+We call these the \emph{split components}. Take full component norms in split frames
+orthonormal for $G_{\pa_0}$ at the chart center, extended with constant coefficients
+in scaled coordinates.
+\end{setting}
+
+Here are chart bounds for Setting~\ref{norms}. By \eqref{period}, with $m=i+2j$,
+\begin{equation}\label{jets}
+\begin{aligned}
+ \bb^{2m}|\partial_z^i\partial_t^j\pa_0|/|\pa_0|&\le2^{7400}\quad(1\le m\le16),\\
+ |v_1|/|\pa_0|&\le 2^{6500}\delta^{1/4}\bb^{3/2},\qquad
+ \lambda\bb^{-2}\le2^{320}\sqrt\delta .
+\end{aligned}
+\end{equation}
+In particular $2^{-6501}\delta\bb^{17}\le\mu\le
+(2^{599}+\delta^{1/4}\bb^{5/2})\delta\bb^{16}\le2^{600}\delta\bb^{16}$.
+On cylinders of radius $2^{-7500}\min(\bb,\bb^2)$ divide periods by the central reference
+length and scale derivatives of order $m$ by $\bb^{2m}$. The reference length stays
+comparable by integration of \eqref{jets}, since $|\bb_z|\le1$, $(\bb^2)_t=-1$.
+Restriction from scale $\bb$ bounds the perturbation in $C^{2+\alpha}$ at this scale by
+$C\bb^{3/2}\|v_1\|_{\un}/\delta$. Thus the normalized jets through order two have
+$C^\alpha$ bounds $\mathsf H$, with the additional factor $\kappa_1$ for differences;
+for the reference use the next two derivatives. On $r\le\rad$ we have $\sigma\le2\rad$,
+$\sigma\bb^{-2}\le8c_*$. Even on fourfold enlargements the relative length change is
+at most $1/16$, by \eqref{jets}; the taper charts also fit in the small base cylinders.
+On overlaps $\sigma\asymp r$, $\wt\asymp\wo$. On exterior charts $\bb+r$ stays comparable
+by the spatial Lipschitz and time square-root bounds. At a cut locus only the central
+weight uses the distance.
+
+Stars denote chart-center values. For the fixed charts take $\mu_*=|\pa_0(z_*,t_*)|$,
+$\lambda_*=\sqrt{\mu_*}$ and $\sigma_*=(\mu_*^2+r_*^4)^{1/4}$.
+For centers with $r_*/\lambda_*\le2$ use
+\[
+ p=e^{\mathbf i\phi}p',\quad p'=\frac{1+y'\mathbf j+z'\mathbf k}{\sqrt{1+(y')^2+(z')^2}}p_*,
+ \qquad x_1+\mathrm i x_2=(r/\lambda_*)^2e^{2\mathrm i\phi},
+\]
+where $p_*$ centers the section and $|y'|,|z'|<1/4$. Write $(\omega,\omega_2,\omega_3)$
+for the components of $dp'(p')^{-1}$, $D'=((\mu/\mu_*)^2+x_1^2+x_2^2)^{1/2}$. Then
+\begin{equation}\label{disk}
+ \mu_*^{-1}h_\mu=\frac{(dx_1-2x_2\omega)^2+(dx_2+2x_1\omega)^2}{4D'}
+             +D'(\omega_2^2+\omega_3^2).
+\end{equation}
+The base vector $W_\circ$ of $\mathfrak y_2$ has $\omega_2,\omega_3$ components $(x_1,-x_2)/(2D')$,
+its disk vector is $-2\omega(W_\circ)(-x_2,x_1)$; use $(x_2,x_1)$ in the numerator for
+$\mathfrak y_3$. Indeed the horizontal coframe matrix is the identity divided by
+$1+(y')^2+(z')^2$ by quaternion multiplication. For $|x_i|\le6$, $1/2\le D'\le12$
+the triangular coframe and inverse have entries bounded by $64$, giving eigenvalues
+between $2^{-24}$ and $2^{24}$.
+
+For centers with $r_*/\lambda_*\ge1$ use flat covering coordinates $x'$ divided by $r_*$,
+$1/2\le|x'|\le2$. The forms are the imaginary components of $dx'\overline{x'}/|x'|^2$;
+the factors in \eqref{eh} are $(1+\vartheta)^{\pm1/2}$, $\vartheta=\mu^2/r^4\le64$.
+Both chart units lie between $\sigma_*/4$ and $2\sigma_*$ on overlaps. For changes
+of section use the rotated equatorial components of the Hopf image divided by one plus
+its polar component; the doubled phase has quadratic sine and cosine in the unit phase.
+In passing to an annulus the disk radius is at least $1/4$; take the half-angle chart
+with denominator at least $1/2$. These formulas and \eqref{jets} bound the transitions,
+including the rotations into flat coordinates. Use periodic Euclidean charts outside.
+
+\subsection{Coefficients}
+For the pulled-back lifts and a symmetric perturbation $k$ with $q=G+k>0$ put
+\begin{equation}\label{operators}
+\begin{gathered}
+ \lin_{\pa}=\lie_{\su}-\hl,\quad
+ W_q^i=q^{jl}(\Gamma(q)^i_{jl}-\Gamma(G)^i_{jl}),\\
+ \lie_{\su}q+2\Ric_q-\lie_{W_q}q=\er_{\pa}+\lin_{\pa}k-\nonl_{\pa}(k).
+\end{gathered}
+\end{equation}
+Here $\hl$ is the rough Laplacian of $G$ plus $2R_{icjd}k^{cd}$ minus the Ricci
+action on both slots. The linear part is defined for every symmetric $k$.
+For period-dependent operators subscript zero denotes evaluation at $\pa_0$,
+as in $\lin_0$.
+We use the following convention for differences: a bound with factor $A^i$,
+$i=0,1,2$, where $A$ bounds both $\xx_2$ norms of $k,\widehat k$, holds for the
+difference with that factor replaced, respectively, by
+\begin{equation}\label{diff}
+ \kappa_1,\qquad \|k-\widehat k\|_{\xx_2}+\kappa_1 A,\qquad
+ A\|k-\widehat k\|_{\xx_2}+\kappa_1 A^2 .
+\end{equation}
+
+The split components avoid derivatives of the periods of order three.
+\begin{lemma}\label{coeff}
+In Setting~\ref{norms}, $\lin_{\pa}:\xx_2\to\yy_0$ has norm at most $\cv$ and
+its difference norm is at most $\cv\kappa_1$. If $A\max(\sup\wt,\sup\wo)\le1/2$
+in the respective charts, then
+\begin{equation}\label{nonlinear}
+ \|\er_{\pa}\|_{\yy_0}\le\cv\delta^{11/8},\qquad
+ \|\nonl_{\pa}(k)\|_{\yy_0}\le\cv\delta^{-3/8}A^2
+\end{equation}
+with differences as in \eqref{diff}. The weight maximum is at most $\cv\delta^{-3/8}$.
+\end{lemma}
+\begin{proof}
+Write $\sz=\partial_z+l'$, $\su=\partial_t+m'$. The vertical metric uses only values
+of the period and vertical differentials of the identification. In a vertical coordinate
+frame $\mathfrak e_i$, Koszul uses first metric derivatives and $[\sz,\mathfrak e_i]=-\partial_i l'$;
+one more spatial derivative costs at most two axial jets. Time differentiation uses
+$[\su,\mathfrak e_i]=-\partial_i m'$ and $[\su,\sz]$. Before pullback the latter is, in flat coordinates,
+\[
+ ((\chi_0)_t\psi_z-(\chi_0)_z\psi_t)\mathfrak y'
+  +\chi_0(\psi_z\mu_t-\psi_t\mu_z)\partial_\mu\mathfrak y'.
+\]
+In inner coordinates $[\su,\sz]=(\psi_z\mu_t-\psi_t\mu_z)
+\partial_\mu\mathfrak y_2$, the negative of the vector in the mixed
+component of \eqref{defect}. The bracket pulls back by the vertical differential
+alone. Thus scaled coefficients are smooth functions of the normalized jets through
+parabolic order two, also for $C^{2+\alpha}$ periods by these formulas. Use \eqref{disk}
+in the core and the smooth profiles in $\vartheta$ down to zero on annuli. The rotation cutoff
+varies only at $r\asymp\rad$. This proves the linear bounds by the product rule and
+integration along the segment of periods, with the constants estimated below.
+
+In \eqref{defect}, $|\shp|\le C\bb^{-2}(\mu/D)^2$,
+$|D_z\shp|+|h_\mu^{-1}D_t h_\mu|\le C\bb^{-4}(\mu/D)^2$; a fiber derivative costs
+$C/\sigma$. Also $|\partial_\mu\mathfrak y_2|\le C\mu^{-1/2}(\mu/D)^{3/2}$.
+Thus the vertical, normal and mixed bounds are respectively
+\[
+ C\bb^{-4}(\mu/D)^2,\qquad C\bb^{-4}(\mu/D)^4,\qquad
+ C\lambda\bb^{-6}(\mu/D)^{3/2}.
+\]
+Logarithmic radial and angular differentiation preserve these bounds, hence so do scaled
+$C^\alpha$ norms and differences with factor $\kappa_1$. Multiplying the common bound by
+$D/\wt$ gives $C\bb^{-4-\ell}\mu^{3/2}D^{-1/8}\le C\delta^{11/8}\bb^{5/8}$.
+On $2\rad\le r\le3\rad$ each departure from flatness contains a factor $\vartheta$:
+factor it out by Taylor's formula at zero, also in $\mathfrak y'$. The shift and time
+field have additional scaled factors $r\bb^{-2}$ and $r^2\bb^{-4}$. Hence
+$r^2|\er_{\pa}|/\wo\le C\vartheta/\wo\le C\delta^2\bb^{39/8}$, also in the indicated norms.
+
+With $\nabla=\nabla^G$ the connection difference is
+\begin{equation}\label{connection}
+ C^i_{jl}=q^{im}(\nabla_j k_{lm}+\nabla_l k_{jm}-\nabla_m k_{jl})/2 .
+\end{equation}
+In $2(\nabla_iC^i_{jl}-\nabla_l C^i_{ji})-\lie_{W_q}q$ the linear mixed derivatives
+cancel up to curvature commutators, giving $-\hl k$. Including the quadratic connection
+terms leaves contractions of $k\nabla^2k,(\nabla k)^2,\Rm_G k^2$ with smooth bounded
+metric coefficients. The scaled $C^\alpha$ bounds are $CA^2\wt^2/D$ and
+$CA^2\wo^2/r^2$, with \eqref{diff} by subtraction. Now $\wt\le C\delta^{-3/8}\bb^{11}$
+and $\wo$ is bounded on $r\ge\rad/4$ since $\ell>3d_1$.
+
+We give the numerical bounds for these and the subsequent local formulas. For jets through
+order sixteen in at most thirty-two variables, starting at a bound $x\ge2$, one addition,
+product, reciprocal, square root, sine or cosine costs at most $(2+x)^{2^{100}}$,
+including the needed reciprocal values in $x$. Indeed the product rule has at most
+$2^{16}$ terms and scalar differentiation at most $32^{32}32!$ terms of at most
+sixty-four factors, by the reciprocal and chain rules. This also allows a parameter
+derivative for differences and one more product for H\"older norms of the second jets.
+For cutoffs only eight derivatives are needed. Fewer than $2^{10000}$ successive operations
+are bounded by $\Phi(x)$ by iteration.
+
+Form coframes, rotations, lifts, metric, inverses by cofactors, connection, first connection
+derivative, curvature, tensor derivatives, \eqref{connection}, gauge and contractions,
+and the three tests with two more base and fiber derivatives. There are fewer than sixty
+arrays with fewer than $32^8$ entries and as many summands per entry, each with fewer
+than $2^{16}$ operations: matrices have order at most five, a derivative adds at most
+eight connection contractions, and after \eqref{connection} at most four indices are
+summed in any one contraction. Retaining jets gives fewer than $2^{120}$ operations.
+Weight powers require at most eight square roots and integer powers at most $2^{16}$.
+Use cutoff arguments only on active intervals, and $d\psi=(\pa_1d\pa_2-\pa_2d\pa_1)/\mu^2$.
+The normalized length ratio is at least $1/2$. The untapered inverse determinants are
+bounded by $\mathsf H$ by \eqref{disk}, the annular factors and unit shear determinant.
+On the taper the fiber error is at most $2^{12}\vartheta$, $r\bb^{-2}\le12c_*$,
+$\vartheta\le2^{1300}c_*^{-4}\delta^2\bb^{20}$; the eigenvalues are between $1/4$ and four.
+The comparison rotation has radial derivative times $r$ at most
+$64^{16}2^{6510}\delta^{1/4}$ and inverse with opposite angle. In the fixed splitting the same coefficient bounds
+along the segment from $\pa_0$ to $\pa$ give
+$|G_{\pa}-G_{\pa_0}|_{G_{\pa_0}}\le\cv\delta^{1/4}\le1/4$.
+At each center $|k|_{G_{\pa_0}}\le1/2$, hence $|k|_{G_{\pa}}\le2/3$ and $q\ge G_{\pa}/3$.
+
+Before tapering, normalized shape and material derivative bounds with powers of
+$\bb^{-2}$ removed therefore cost at most $\mathsf E$. For the other local bounds start
+at $c_*^{-1}+\mathsf H$. Extracting $\vartheta$ costs one derivative. On profiles of $\vartheta=\mu^2/r^4$,
+$\mu\partial_\mu=2\vartheta\partial_{\vartheta}$ and
+$\lambda\partial_\lambda=-r\partial_r=4\vartheta\partial_{\vartheta}$.
+Extract $(\mu/D)^2$ by \eqref{modes}; by \eqref{eh},
+$|\partial_\mu\mathfrak y_2|_{h_\mu}
+=\mu^{-1/2}(\mu/D)^{3/2}r^2/(2D)$.
+In the core the reciprocal decay factors cost at most $2^{12}$. Keep $\rad$ and its
+submultiples until the powers are collected. The remaining powers of $\bb<4$ have degree
+at most sixty-four; replacing $\mu$ by its lower or upper bound costs at most $2^{6502}$
+or $2^{600}$ per unit exponent, respectively, up to degree sixty-four. Powers of
+$c_*^{-1}$ have degree at most eight. These operations are included in $\cv$.
+\end{proof}
+
+\subsection{The three tests}
+In Setting~\ref{norms} take $\rad_1=\delta^{1/8}\rad$, $\chi=\chi_2(r/\rad_1)$ equal
+to one through $1/2$ and zero from one. Put
+\begin{equation}\label{projection}
+\begin{aligned}
+ (\pr_{\pa}k)_i&=\int_X\chi\tr(h_\mu^{-1}k_V \mathcal K_i)\,d\mu_{h_\mu},&
+ \col_{\pa}\mathbf e_i&=\chi h_\mu \mathcal K_i/\gamma_1,\\
+ \gamma_1&=\pi^2\int_0^\infty\frac{\chi_2(\lambda y^{1/4}/\rad_1)^2}{(1+y)^2}\,dy,&
+ \cp_{\pa}&=1-\col_{\pa}\pr_{\pa} .
+\end{aligned}
+\end{equation}
+Here $\mathbf e_i$ are the standard vectors in $\RR^3$ on each cap before imposing
+invariance; extend the columns by zero on $\sz$. On invariant tensors the third pairing
+vanishes and the other two agree at all centers by translation. By \eqref{modes}
+with $y=r^4/\mu^2$, $\pr_{\pa}\col_{\pa}=1$ on triples before restriction. Since
+$\lambda/\rad_1\le2^{320}c_*^{-1}\delta^{3/8}$, $\pi^2/2\le\gamma_1\le\pi^2$.
+Positive logarithmic derivatives in $\rad_1/\lambda$ are $O((\lambda/\rad_1)^4)$ by
+integration over $(\rad_1/(2\lambda))^4\le y\le(\rad_1/\lambda)^4$.
+Define
+\begin{equation}\label{comm}
+\begin{gathered}
+ \com_{\pa}(k)=\pr_{\pa}\lin_{\pa}k-(\partial_t-\partial_z^2)\pr_{\pa}k,\\
+ \cdl_1=\mathsf O_\psi\pr_{\pa}\er_{\pa}-\pi^2(\pa_t-\pa_{zz}),
+\end{gathered}
+\end{equation}
+where on triples $\mathsf O_\psi(w_1,w_2,w_3):=\mathsf O_\psi(w_1,w_2)\in\RR^2$.
+
+The commutator only uses first derivatives of the tensor.
+\begin{lemma}\label{projected}
+In Setting~\ref{norms}, $\cp_{\pa}$ on $\xx_2,\yy_0$ has norm at most $\Phi(\cv)$ and
+difference norm at most $\Phi(\cv)\kappa_1$. Also
+$\|\pr_{\pa}\col_0-1\|\le\Phi(\cv)\|v_1\|_{\un}/\delta$ pointwise. On $r\le\rad$,
+for $F'\in\yy_0$ and $k$ of finite indicated inner norm,
+\begin{equation}\label{capsource}
+ \|\cp_0 F'+\col_0\com_0(k)\|_{\yy_0}
+ \le\Phi(\cv)(\|F'\|_{\yy_0}+\sqrt\delta\,\|k\|_{\xx_2(r\le\rad/2)}).
+\end{equation}
+Under the hypotheses of Lemma~\ref{coeff}, with differences as in \eqref{diff},
+\begin{equation}\label{projectedbounds}
+\begin{aligned}
+ \|\mathsf O_\psi\com_{\pa}(k)\|_{\fn}&\le\cq A\delta^{1/8-\alpha/2},\\
+ \|\mathsf O_\psi\pr_{\pa}\nonl_{\pa}(k)\|_{\fn}&\le\cq A^2\delta^{-3/4-\alpha/2},\\
+ \|\cdl_1\|_{\fn}&\le\cq\delta^{5/2-\alpha/2}.
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppress the period subscript. The vertical connection along $\sz$ is $D_z+\shp/2$ on
+vectors; the other differences from the direct sum connection are $O(|\shp|)$.
+Subtract the lifted axial heat and intrinsic Lichnerowicz terms in the vertical block.
+The remaining terms are bounded by
+\begin{equation}\label{lower}
+ C\{\bb^{-2}|\nabla k|+(\bb^{-4}+\bb^{-2}/\sigma)|k|\},
+\end{equation}
+by $\shp^2,D_z\shp,\nabla^{h_\mu}\shp,h_\mu^{-1}D_t h_\mu$ in Gauss, Codazzi and the
+time derivative. Differentiate the pairing and move the fiber operator to the test as
+in \cite[proof of Proposition~6.5]{BK}, here on each fiber with three tests. On
+endomorphisms use $D_i+[h_\mu^{-1}D_i h_\mu/2,\cdot]$, $i=z,t$; trace products obey the
+integrated product rule by zero angular divergence. The second axial derivative adds a
+cross term with first derivatives on both factors and a second derivative on the test.
+These test derivatives cost $C\bb^{-2},C\bb^{-4}$ times the mode bound. Self-adjointness
+and the kernel equation leave only cutoff derivatives in the fiber. These cost
+$C\rad_1^{-1}$ per radial order and $C\bb^{-1}$ per base order. Thus with
+$A'=\sup (|k|+\sigma|\nabla k|)/\wt$ on the support, cutoff terms before pairing cost
+$CA'\wt/\rad_1^2$ on $r\asymp\rad_1$.
+
+In \eqref{lower} and the differentiated pairing, integrating $\bb^e\wt D^{-\beta_0}$, $\beta_0\ge0$, costs $C\bb^e\wt_0\mu^{1-\beta_0}$:
+volume gains $\mu^2$, the mode costs $\mu^{-1}$ and the radial integral past one in
+unit variables costs at most $\int_1^\infty y^{-1-d_1}dy=4/3$ apart from chart factors.
+On the cutoff annulus use volume $O(\rad_1^4)$ and mode $O(\mu\rad_1^{-4})$. Hence
+\begin{equation}\label{smallcomm}
+\begin{aligned}
+ |\com(k)|&\le CA'\wt_0\{\lambda\bb^{-2}+\mu\bb^{-4}+(\lambda/\rad_1)^{2+d_1}\},\\
+ |\pr F'|&\le C\wt_0\|F'\|_{\yy_0}.
+\end{aligned}
+\end{equation}
+The last power in braces is $O(\delta^{33/32})$.
+
+Fix the reference central dilation when comparing base points. The identification is
+the identity on the support. Tests including the raising matrices have bound
+$C\mu_*^{-1}(1+r/\lambda_*)^{-4}$ through two scaled base derivatives, with factor
+$\kappa_1$ for differences by \eqref{jets}; the same applies to transported derivatives
+after extracting the indicated costs. Input scales are at least comparable to $\lambda_*$.
+Thus for distance $h'\le c\lambda_*$ differences gain $(h'/\lambda_*)^\alpha$ under the
+same integrable majorants. This gives \eqref{smallcomm} in $C^\alpha$ at scale $\lambda_*$
+using the corresponding input norms, and $\|\pr k\|_{C^{2+\alpha}_{\lambda_*}}
+\le C\mu_*\wt_0 A$ with the same difference rule. The cutoff is independent of the period, not of $(z,t)$. For
+$\pr_{\pa}\col_0-1$ the two order-four profiles cancel the volume scaling and their
+radial integral including link measure is bounded by $2^8\pi^2$ after removing the
+coefficient and difference factors.
+
+The columns satisfy the same mode bounds through two scaled vertical and base derivatives
+at scale $\sigma$, by $\sigma\bb^{-2}\le8c_*$ and \eqref{projection}. Increasing the
+coefficient scale costs $C(1+\sigma/\lambda_*)^{2+\alpha}$ for $\xx_2$ and power $\alpha$
+for $\yy_0$. Use the later chart for distances below $\kappa\lambda_*/(16\cv)$ and the
+supremum otherwise. With the extra $\sigma^2$ in $\yy_0$ both powers at infinity become
+$d_1-2+\alpha<0$. This proves the projection bounds and \eqref{capsource}; enlarged
+input charts on the support lie inside $\rad/2$. Only two overlapping charts enter at a
+time, each change costing at most $\cv$. These products, the integrals and four logarithmic
+Gram derivatives bounded by the cutoff rule cost at most $\Phi(\cv)$.
+
+Before enlargement to $\bb$, the three terms of \eqref{smallcomm} for $\com$ cost
+\[
+ CA\delta^{1/8}\bb^\ell,\qquad CA\delta^{5/8}\bb^{\ell+6},\qquad
+ CA\delta^{21/32}\bb^{\ell+31/4},
+\]
+using powers $1/8,5/8,1$ of $\mu$. For the quadratic term in \eqref{nonlinear} the pairing costs
+$CA^2\bb^{2\ell}\mu^{-d_1}\le CA^2\delta^{-3/4}\bb^{22}$.
+Both sides of \eqref{heatpair} depend only on $\pa,\pa_z,\pa_{zz},\pa_t$ at the base point.
+Thus Lemma~\ref{pairing} applies to nonzero $C^{2+\alpha}$ periods by realizing these jets
+by a smooth local period. Only the tail of the complete model fiber remains in $\cdl_1$.
+For $r\ge\rad_1/2$ pair $C\bb^{-4}\mu^2r^{-4}$ with $C\mu r^{-4}$, giving
+$C\bb^{-4}\mu^3\rad_1^{-4}\le C\delta^{5/2}\bb^{32}$ since the integral of $r^{-5}$
+is $4\rad_1^{-4}$. These estimates hold at scale $\lambda_*$ with \eqref{diff} by the
+same majorants, the second jet bound and the $C^\alpha$ bound for $\mathsf O_\psi$.
+On a base chart the smallest scale is at least $c\sqrt\delta\bb^{17/2}$.
+The short and long pair argument costs at most
+$(2^{6510}16\cv/\kappa)^{1+\alpha}\delta^{-\alpha/2}\bb^{-15\alpha/2}$.
+Now $\ell-15\alpha/2>p_0$, proving \eqref{projectedbounds}.
+\end{proof}
+\section{Heat estimates}
+\subsection{Local estimates}
+We specify the dependence on the coefficients in the local estimate.
+\begin{lemma}\label{schauder}
+Let $Q_s=B_s(0)\times[-s^2,0]$, possibly truncated at an initial time, in at most
+five spatial variables. Suppose $k$ is a classical solution of $k_t=a^{ij}k_{ij}+b^ik_i+ck+f'$ on $Q_1$ with
+at most twenty-five components, $\alpha=1/128$, $f'\in C^\alpha(Q_1)$ and $k(\cdot,t_0)=0$
+if the initial time $t_0$ is reached.
+Suppose the symmetric part of $a$ has spectrum in $[\Lambda ^{-1},\Lambda]$, $\Lambda \ge2$, and entries
+of Lipschitz constant at most $\Lambda$ in the distance $|x-y|+\sqrt{|t-t'|}$. Suppose the
+matrix entries of $b^i,c$ have $C^\alpha$ norm at most $\Lambda$. With maximum component norms
+and supremum plus seminorm for $C^\alpha$,
+\begin{equation}\label{sch}
+ \|k\|_{C^{2+\alpha}(Q_{1/2})}\le\mathcal S(\Lambda)(\sup_{Q_1}|k|+\|f'\|_{C^\alpha(Q_1)}),
+ \qquad \mathcal S(\Lambda)=2^{(2^{24}\Lambda)^{512}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Symmetrize $a$. For constant $a$, on the whole space over an interval of length at most
+one, the zero-data heat potential has second spatial and first time derivative norms in
+$C^\alpha$ bounded in sum by $\mathcal S_0\|f'\|_{C^\alpha}$, $\mathcal S_0=(2^{24}\Lambda)^{40}$.
+Indeed for the Gaussian $\Gamma_s$ of covariance $2sa$,
+\[
+ |\partial_x^i\partial_s^j\Gamma_s|\le(2^{12}\Lambda)^{12}s^{-i/2-j}\Gamma_{2s}
+ \quad(i+2j\le4),\qquad
+ \int |x|^\alpha\Gamma_{2s}\le(1+20\Lambda)s^{\alpha/2}.
+\]
+Conjugate by $a^{-1/2}$ and differentiate in $s$ directly: before the coordinate sums
+there are at most $2^8$ terms of degree at most four with coefficients at most $2^8$;
+use $(1+y)^4e^{-y^2/8}\le2^{12}$ and the second moment. For the second derivative
+subtract the source at the spatial center at each integration time. The supremum costs
+$\int_0^1s^{-1+\alpha/2}ds=256$ times the Gaussian and moment bounds. For distance
+$h'\le1/2$ the portions with time from the later point at most $4(h')^2$, including
+the unmatched interval, cost $2^{12}(h')^\alpha$ times these bounds. On the rest move
+the center and then the time, subtracting at each center by zero mean. Gaussian times
+are at least $3s/4$. Integrating $h's^{-3/2+\alpha/2}+(h')^2s^{-2+\alpha/2}$ from
+$4(h')^2$ costs less than $8(h')^\alpha$. For longer pairs use the supremum, and for
+the time derivative the equation, costing a factor $1+25\Lambda$.
+
+By qualitative local Schauder regularity, up to the zero initial face when present,
+the $C^{2+\alpha}$ norm is finite on smaller cylinders. Rescale one to unit radius
+and at the end let its radius increase to one. At a center $\mathfrak q=(x,t)$ with $t>-1$ put
+\[
+ d'=\min(1-|x|,\sqrt{1+t}),\quad D''=2^{160}(1+\Lambda)^2(1+\mathcal S_0),\quad
+ \epsilon'=(D'')^{-2},\qquad h_{\mathfrak q}=\epsilon'd'.
+\]
+Let $X'$ be the supremum of the scaled $C^\alpha$ norms of the second spatial and first
+time derivatives on the backward $h_{\mathfrak q}$-cylinders, including the factor $h_{\mathfrak q}^2$
+on both derivatives. On a triple cylinder the radii vary by
+at most a factor two. The corresponding norms there cost $32X'$ by using the later
+chart for distances below $h_{\mathfrak q}/2$ and the supremum otherwise, also after truncation.
+In the scaled double cylinder the norms of $k,\partial_x k$ in
+$C^\alpha$ are at most
+\[
+ 2^{12}(\zeta^{-2}\|k\|_\infty+\zeta^{1-\alpha}X'),\qquad 0<\zeta\le1/8.
+\]
+A difference quotient gives gradient bound $2\|k\|_\infty/\zeta+32\zeta X'$.
+For a time increment $(\zeta_0)^2$, $\zeta_0\le\zeta$, use a quotient of length $\zeta_0$ at both times,
+costing $128\zeta_0X'$ for the difference. Spatial gradient increments cost $160\zeta_0X'$;
+use the supremum for longer pairs and the gradient and time derivative for the value.
+
+Localize between radii one and two in space and between $-4,-1$ in time. Derivatives
+through spatial order three and temporal order two cost at most $2^{40}$: convolve a
+step with five uniform densities of length $1/16$ and one smooth density of the same
+support length, then translate and rescale in squared radius and time. The first five
+derivatives before rescaling cost at most $32^5$. Freeze at the center. The scaled
+principal difference costs $16\Lambda \epsilon'$ in $C^\alpha$. Extend the localized sources
+by zero in space, using zero initial data also at a truncation. Rescaling the interval
+of length at most four costs a factor at most sixteen. The constant coefficient bound gives
+\[
+ X'\le D''\big((\epsilon'+\zeta^{1-\alpha})X'+\zeta^{-2}\|k\|_\infty+\|f'\|_{C^\alpha}\big).
+\]
+Indeed the top order product has factors $2^{42},16\Lambda \epsilon',32X'$ and at most
+twenty-five summands; the fewer than $2^{11}$ remaining terms per component use a
+differentiated cutoff or a lower coefficient times a cutoff. Use the preceding
+interpolation and the H\"older product inequality, also for the zero extensions.
+Take $\zeta=(D'')^{-4}$ and absorb a coefficient below $1/2$. On $Q_{1/2}$ returning
+to unit scale costs at most $32(\epsilon')^{-3}$. Retain also the bound on $Q_{3/4}$,
+where $d'\ge1/4$. For temporal gradient differences over $(\zeta_0)^2$, $\zeta_0<1/16$, a centered
+quotient of length $\zeta_0$ costs $([\partial_x^2 k]_\alpha+2[k_t]_\alpha)(\zeta_0)^{1+\alpha}$
+by Taylor expansion and subtraction of the time integrals. Otherwise use the supremum.
+The total factor is at most $2^{30}(D'')^{20}\le\mathcal S(\Lambda)$.
+\end{proof}
+
+\subsection{Terminal jets}
+The freedom in the initial value cancels the low spatial derivatives at the terminal point.
+\begin{lemma}\label{flat}
+For the strip and weights of Setting~\ref{norms}, the flat tensor heat equation on the
+punctured product, with exterior norms down to $r>0$, has an invariant right inverse
+$\mathcal D_2:\yy_0\to\xx_2$ on invariant data. The circle heat equation has a right
+inverse $\mathcal D_1:\fn\to\un$. Both norms are at most $\cq$ and both initial values
+belong to fixed finite-dimensional spaces of trigonometric polynomials.
+\end{lemma}
+\begin{proof}
+Lift through the involution and quotient by the half translations. On the transverse
+torus of side $1/2$ there is one puncture. Evaluate at a representative $\mathbf q=(z,\mathbf x)$
+with $|z|\le\pi$, $|\mathbf x|=r$, using the five-dimensional Gaussian on the periodic cover.
+For a source $F'$ of norm $A$, $|F'|\le A(\bb+r)^\ell r^{-\widehat d}$,
+$\widehat d=2+d_1<4$. For $0<s\le s_3=T_1-t'$,
+\begin{equation}\label{gauss}
+ (|\partial^m\Gamma_s|*|F'(t')|)(\mathbf q)
+ \le C_m A(|z|+r+\sqrt{s_3})^\ell s^{-m/2}(r+\sqrt s)^{-\widehat d}.
+\end{equation}
+Absorb the extra numerator distance $|\mathbf q-\mathbf y|$ by doubling the variance. The convolution
+of the periodic negative power costs $Cs^{-\widehat d/2}$ by integration on disjoint balls of
+radius $\sqrt s/8$ about the lattice, summing Gaussian maxima in shells, and taking the
+supremum elsewhere. If $r>2\sqrt s$, use $(r/2)^{-\widehat d}$ on the ball of radius $r/2$
+about the evaluation point and extract $e^{-r^2/(256s)}$ outside before this estimate.
+
+At $(\mathbf q,s)=(0,s_3)$ the time power is $(\ell-\widehat d-m)/2=(117/8-m)/2$. Thus the terminal spatial
+moments of the zero-initial potential, obtained by integrating each Gaussian derivative
+against $F'$, converge absolutely through degree sixteen. Prescribe their negatives as
+the terminal jet of a polynomial in $\sin z$ and $\sin(4\pi \mathbf x_i)/(4\pi)$ of degree
+at most sixteen. Dividing the derivative equation of multi-index $\boldsymbol\iota$ by $\boldsymbol\iota!$
+gives a unit triangular system by the leading monomials. Evolve backwards
+on these frequencies, average over the finite symmetry group and add to the potential.
+
+Near the origin let $\varrho_1=(|\mathbf q|^2+T_1-t)^{1/2}$. For $m=0,1$ split the potential
+(with $s=t-t'$) and
+moments at $s_3=4(\varrho_1)^2$. The near potential costs at most
+\[
+ CA(\varrho_1)^\ell\int_0^{4(\varrho_1)^2}s^{-m/2}(r+\sqrt s)^{-\widehat d}ds
+ \le C'A(\varrho_1)^\ell r^{-d_1-m}
+\]
+by splitting at $r^2$. On the far part expand the differentiated kernel along
+$(\zeta_4 \mathbf q,s_3-\zeta_4^2(T_1-t))$ at zero through degree $16-m$. The heat equation
+identifies the coefficients with the heat Taylor polynomial of the spatial moments.
+The remainder has parabolic powers of order $k_2\ge17-m$ and Gaussian order $k_2+m$;
+time is comparable to $s_3$ and the center has norm at most $\sqrt{s_3}/2$. By
+\eqref{gauss} the spatial integral costs $CA(\varrho_1)^{17-m}(s_3)^{(117/8-17)/2}$,
+hence the time integral costs $CA(\varrho_1)^{\ell-d_1-m}$. Restoring the near moments costs
+the same by integration of their powers. The homogeneous solution cancels the jet with
+remainder $O(A(\varrho_1)^{17-m})$. If $4(\varrho_1)^2>T_1$ only the near integrals and polynomial
+remainder occur. Since $r\le \varrho_1$, this proves the weight. On $|\mathbf q|\ge1/16$ use
+\eqref{gauss} directly with $(\bb+r)^{-1}\le64$.
+
+For the circle the integrand in source time of the terminal moment
+of order $0\le m\le18$ is bounded by
+$C\|f'\|_{\fn}(s_3)^{(p_0-m)/2}$. Match the opposite jet by cosines
+of frequencies zero to nine and sines of frequencies one
+to nine: the two matrices are Vandermonde on squared frequencies up to signs and
+nonzero column factors. With $\varrho$ as in \S2 the near value and restored moments
+cost $C\|f'\|_{\fn}\varrho^{p_0+2}$. The far remainder costs the same since
+$\varrho^{19}\int_{4\varrho^2}^{T_1}(s_3)^{(p_0-19)/2}ds_3=O(\varrho^{p_0+2})$ when nonempty.
+Away from zero use boundedness. Apply Lemma~\ref{schauder} on doubled cylinders,
+subtracting the homogeneous solution on those meeting time zero. The weights and scales
+are comparable there: use $r,\bb+r$ in the exterior and $\bb$ on the circle. For the
+source use the later chart for short pairs and the supremum otherwise. On initial
+charts $\max(\bb,r)\ge\sqrt{T_1}/4$,
+or $\bb\ge\sqrt{T_1}/4$ on the circle.
+
+For the constants, through order forty the Gaussian derivatives cost
+$2^{2000}s^{-m/2}\Gamma_{2s}$ by the coefficient sum $2^{40}40!$ and
+$y^{40}e^{-y^2/8}\le160^{20}$. Absorbing the numerator costs another $2^{2000}$.
+The radial denominator is $4-\widehat d=5/4$; the shell sum costs at most $2^{40}$ since
+through shell $j$ of width $1/2$ there are at most $(4j+8)^4$ sites and from $j=2$
+the Gaussian factor is at most $2^{-16j}$ even after four doublings for $s\le T_1$.
+This gives $C_m\le2^{10000}$ in \eqref{gauss}. Time derivatives of order $j$ cost
+$5^j$ spatial terms. The Taylor path uses order at most thirty-eight and coefficient
+sum at most $40!16^{40}$. Integrated powers are at least $1/16$ from the logarithmic
+endpoint, costing at most $16\cdot4^{40}$ per endpoint. The triangular system has fewer
+than $2^{16}$ columns, entries at most $2^{2000}$ and seventeen block substitutions.
+The circle inverse entries cost at most $10!9^{180}$ by integer determinants.
+Backward evolution costs at most two per frequency since its square times $T_1$ is
+below $1/2$. Derivatives cost at most $(2^{12})^{40}$ and the initial weight change at
+most $2^{200}T_1^{-40}<\mathsf H$. These fewer than $2^{100}$ arithmetic operations
+and \eqref{sch} with $\Lambda$ there replaced by $\Phi(\cv)$ cost less than $\cq$.
+\end{proof}
+
+\section{The product cylinder}
+On $\RR\times X$ with $dz^2+h_{\mu=1}$ write $\rho=(1+r^4)^{1/4}$, $v'=1-\rho^{-4}$ and
+$\mathscr H=\partial_t-\hl$. For $\rho>1$ use the fiber coframe
+\[
+ e^0=d\rho/\sqrt{v'},\quad e^1=\rho\sqrt{v'}\alpha_1,\qquad
+ e^2=\rho\alpha_2,\quad e^3=\rho\alpha_3 .
+\]
+For cyclic $(i,j,l)$ put $P_i=e^0\wedge e^i+e^j\wedge e^{l}$,
+$E_i=e^0\wedge e^i-e^j\wedge e^{l}$. Regard the forms as skew endomorphisms
+and put $\widehat T_i=P_iE_1/2$, extended by zero in the line direction.
+Use their smooth extensions at the bolt, as below. Denote angular Haar probability by $\nu$.
+
+The three radial averages suffice to control the tensor in the middle of a finite cylinder.
+\begin{lemma}\label{product}
+Let $K_1\ge2$, $G_1\ge B_1\ge1$, $0<g_1\le1$, $d_1=3/4$, and set
+\begin{equation}\label{cylinder}
+\begin{gathered}
+ J_1=256(K_1+1)(B_1+G_1),\quad \eta=\frac{g_1^3}{2^{16}(K_1+1)J_1^2},\quad
+ L_1\ge(64(B_1+1)/\eta)^2,\\
+ \tau_1=2^{14}L_1^2(B_1+1)/\eta,\qquad Z_1=256\tau_1(B_1+1)/\eta .
+\end{gathered}
+\end{equation}
+Let $-\tau_1\le t_b<0$. On $1\le\rho\le L_1$, $|z|\le Z_1$, $t_b\le t\le0$ let $k$ be a $C^{2,1}$ symmetric
+tensor invariant under right multiplication by $\mathbf i,\mathbf j$. Allow arbitrary initial values
+subject to the stated bounds if $t_b=-\tau_1$; if $-\tau_1<t_b<0$, require
+$k(\cdot,t_b)=0$. Suppose
+\[
+ |k|\le B_1\rho^{-d_1},\qquad |\mathscr H k|\le F_1:=\eta/(16\tau_1L_1),\qquad
+ |\nabla k|\le G_1\quad\text{for }\rho\le K_1+1
+\]
+with only the last bound restricted in radius. At every $(z,t)$ suppose
+\begin{equation}\label{average}
+ f_i(\rho)=\int\langle k,\widehat T_i\rangle\,d\nu,\qquad
+ \left|\int_1^{L_1} f_i(y)\frac{dy}{y}\right|\le\eta/8\quad(1\le i\le3).
+\end{equation}
+Then $|k|\le4g_1$ at $z=t=0$, $1\le\rho\le K_1$.
+\end{lemma}
+\begin{proof}
+\noindent\textit{Step 1.} The two commuting quaternion actions give the orthonormal
+basis $P_iE_j/2$ of trace-free symmetric fiber endomorphisms. The $P_i$ are parallel.
+Indeed $d\alpha_i=2\alpha_j\wedge\alpha_{l}$ and $(\rho^2\sqrt{v'})'=2\rho/\sqrt{v'}$
+give $dP_i=0$. For the three connection one-forms $\zeta_i$ in this self-dual frame,
+taking stars gives $P_2\zeta_3=P_3\zeta_2$ cyclically up to common sign, so all vanish by
+quaternion multiplication. Also $P_i=d(r^2\alpha_i)/2$ for $i=2,3$ with smooth
+primitives by the disk coordinates. The normal area with connection and horizontal
+area extend, hence so do $P_1,E_1,\widehat T_i$. Up to signs and permutation $2\rho^{-4}\widehat T_i$
+are the three unit-scale Jacobi fields by \cite[formulas preceding Proposition~2.1]{BK}.
+
+Write $a'_1=\rho\sqrt{v'}$, $a'_2=a'_3=\rho$ for the orbit lengths and
+$k_i'=\sqrt{v'}\partial_\rho\log a'_i$. The radial frame is parallel radially.
+Along $V_i/a'_i$ the radial unit vector differentiates to $k_i'V_i/a'_i$ and the
+perpendicular plane rotates with coefficient $-k_i'$ by parallelism of the $P_j$.
+On the $E_j$ the derivative is $(V_i-2a'_ik_i'S_i)/a'_i$ with
+$S_i E_j=\sum_l\epsilon_{ijl}E_l$. Here $a'_1 k'_1=2-v'$ and
+$a'_2 k'_2=a'_3 k'_3=\sqrt{v'}$. The rough Laplacian is the sum of these squares and
+$A_0=\rho^{-3}\partial_\rho(\rho^3v'\partial_\rho)$ since diagonal orbit derivatives
+are radial. Radial sectional curvatures are $(4,-2,-2)\rho^{-6}$ by
+$-(a'_i)^{-1}(\sqrt{v'}\partial_\rho)^2a'_i$, without cross entries. Parallelism and
+Ricci flatness kill the self-dual and mixed blocks, so the anti-self-dual block is
+$\rho^{-6}\diag(8,-4,-4)$. The curvature term of $-\hl$ on $P_iE_j/2$ acts by
+$-2\mathcal R E_j$ on the second factor: commute the parallel factor through the curvature
+endomorphisms and use $R_{acbd}(E_j)_{cd}=R_{abcd}(E_j)_{cd}/2$.
+
+\par\noindent\textit{Step 2.} Put $\mathfrak l_i=-V_i/2$. For fixed $i_0$ write
+$u'=(u'_1,u'_2,u'_3)$ for the coefficients in $\sum_j u'_j P_{i_0}E_j/2$. In $L^2(d\nu)$
+the angular part of $-\rho^2\hl$, including curvature, has quadratic form
+\begin{multline}\label{angular}
+ \frac4{v'}|(\mathfrak l_1+(2-v')S_1)u'|^2+4\sum_{i=2,3}|(\mathfrak l_i+\sqrt{v'}S_i)u'|^2\\
+ +(1-v')\langle\diag(-16,8,8)u',u'\rangle .
+\end{multline}
+Even spherical harmonics of degree $2j$ give the integer spins $j\ge0$ with
+$-\sum \mathfrak l_i^2=j(j+1)$, by the polar Laplacian and harmonic polynomial decomposition.
+For the Hermitian generators $\mathrm i\mathfrak l_i$, the mutually adjoint ladder
+operators $\mathrm i\mathfrak l_2\pm\mathrm i(\mathrm i\mathfrak l_3)$ have squared norms
+$j(j+1)-o(o\pm1)$ on unit vectors of weight $o$, giving the decomposition successively
+from highest weights. Spin one is
+absent: a real symmetric matrix of an invariant quadratic commutes with the two right
+actions, hence is left multiplication by its value on $1$, necessarily real. Only
+the radial quadratic remains. The frames themselves are right invariant.
+
+For $j\ge4$ drop the extra factor $(v')^{-1}\ge1$. The triple of spin corrections
+has norm at most two since $\sum S_i^*S_i=2$ and
+$\max(2v',(2-v')^2+v')\le4$. Thus \eqref{angular} is bounded below on unit vectors by
+$4(\sqrt{j(j+1)}-2)^2-16\ge1$. For $j=2,3$ diagonalize $\mathrm i(\mathfrak l_1+S_1)$ with
+weight $m_4\ge0$ by conjugation. Use increasing $m_5=-1,0,1$ with $|o|=|m_4-m_5|\le j$,
+$o=m_4-m_5$, $b'=j(j+1)$. Multiplying the form minus the identity by $v'$ gives a
+tridiagonal matrix with diagonal
+\[
+ 4(o+(2-v')m_5)^2+4v'(b'-o^2+v'(2-(m_5)^2))
+ +v'(1-v')(-16+24(m_5)^2)-v'
+\]
+and squared entry $32(v')^3(b'-o(o+1))$ between $m_5-1,m_5$ by the ladder formula.
+The minima of the Bernstein coefficients of the successive leading minors, after
+removing their initial powers of $v'$, are
+\[
+\begin{array}{cc|l@{\qquad}cc|l}
+ j&m_4& &j&m_4&\\ \hline
+ 2&0&4,28,112&3&0&4,124,496\\
+ 2&1&15,60,960&3&1&39,156,2496\\
+ 2&2&23/2,484&3&2&4,64,2304\\
+ 2&3&47&3&3&67/2,6844/3\\
+ &&&3&4&79
+\end{array}
+\]
+Indeed start at $0,1$, multiply the last minor by the diagonal and subtract the
+penultimate times the squared entry. For remaining coefficients $c_0',\ldots,c_n'$
+take the minimum of $\sum_{i\le l}c_i'\binom li/\binom ni$, $0\le l\le n$.
+The Bernstein basis is nonnegative with sum one, giving positivity for $0<v'\le1$.
+For $j=0$ the two weights $\pm1$ give $4((2-v')^2/v'+v')+8(1-v')\ge4$; the remaining
+direction $E_1$ gives $8-24\rho^{-4}$.
+
+\par\noindent\textit{Step 3.} Subtract $\sum f_i \widehat T_i$, writing the remainder as
+$k_\perp$. This projection commutes with $\mathscr H$. The angular form is nonnegative
+on the remainder, also on the scalar, trace and mixed components by the scalar and
+connection Laplacians of the Ricci-flat product. The form inequality passes from finite
+angular sums in the first derivative norm. Thus $\mathfrak k=\|k_\perp\|_{L^2(d\nu)}$ satisfies
+$(\partial_t-\partial_z^2-A_0)\mathfrak k\le F_1$ by differentiating the squared norm and using
+Cauchy--Schwarz, first with $\sqrt{(\mathfrak k)^2+\epsilon^2}$. The squared norm is an orbit
+average of regular scalars across the bolt, so comparison holds there. Since $A_0\rho^2=8$,
+compare with
+\[
+ B_1L_1^{-d_1}+B_1(2-\rho^2/L_1^2)e^{-4(t-t_b)/L_1^2}
+ +B_1(z^2+2(t-t_b))/Z_1^2+F_1(t-t_b).
+\]
+The first three terms dominate at $\rho=L_1$, initially and at the axial ends,
+respectively. Omit the exponential on a shorter cylinder. By \eqref{cylinder} and
+$e^{-x}\le1/x$, $\mathfrak k\le\eta$ at $z=t=0$.
+
+Each $f_i$ has radial operator $A_0-(8-24\rho^{-4})/\rho^2$ and source bounded by
+$F_1$. Divide by the radial null solution $\rho^{-4}$; the resulting operator on
+$\rho^4 f_i$ is $\rho^5\partial_\rho(v'\rho^{-5}\partial_\rho)$. For
+$\mathfrak p_i\!(\rho)=\int_1^\rho f_i(y)dy/y$ this gives
+\[
+ |(\partial_t-\partial_z^2-A_1)\mathfrak p_i|\le F_1\log L_1,\qquad
+ A_1=v'(\partial_\rho^2+5\rho^{-1}\partial_\rho).
+\]
+The flux at one vanishes since the radial derivative is $O((v')^{-1/2})$ there.
+Now $\mathfrak p_i(1)=0$, $|\mathfrak p_i(L_1)|\le\eta/8$ and $|\mathfrak p_i|\le B_1/d_1<2B_1$.
+For $Q'=8L_1^2-4\rho^2+\sqrt{\rho-1}$ we have $4L_1^2\le Q'\le9L_1^2$ and
+$-A_1Q'\ge1/4$. Indeed with $x_3=\rho-1$ the latter expression is
+$v'(48+1/(4(x_3)^{3/2})-5/(2\rho\sqrt{x_3}))$. For $0<x_3\le1/32$ the two fractions
+sum to at least $1/(8(x_3)^{3/2})$ and $v'\ge x_3/2$; otherwise $v'\ge1/33$ and the
+subtracted fraction is at most fifteen. Compare both signs with
+\[
+ \eta/8+\frac{2B_1Q'}{4L_1^2}e^{-(t-t_b)/(36L_1^2)}
+ +2B_1(z^2+2(t-t_b))/Z_1^2+F_1(t-t_b)\log L_1,
+\]
+using continuity at one and again omitting the exponential for shorter cylinders.
+This gives $|\mathfrak p_i|\le\eta$ throughout the radius interval at $z=t=0$.
+
+\par\noindent\textit{Step 4.} For $\rho\le K_1$ take $a'=(g_1/(16J_1))^2$.
+The length to $\rho+a'$ is at most $3\sqrt{a'}$ by $v'\ge(\rho-1)/\rho$.
+Radial parallelism and subtraction of the primitive values give
+$|f_i(\rho)|\le2(K_1+1)\eta/a'+3G_1\sqrt{a'}\le g_1$.
+On each orbit $|k_\perp|$ is $J_1$-Lipschitz in the round angular metric: the lengths
+of the $V_i$ are at most $K_1$, their frame rotations cost at most two per slot by
+Step~1 and the subtracted components are constant. A value above $g_1$ would give
+values above $g_1/2$ on a ball of radius $a''=g_1/(2J_1)$, of probability at least
+$(a'')^3/32$ by $\sin x\ge x/2$ on $[0,1]$. Then
+$\mathfrak k\ge(g_1/2)\sqrt{(a'')^3/32}>\eta$, a contradiction. Pass to the bolt by continuity
+and add the three coefficients.
+\end{proof}
+\section{The constrained inverse}
+\subsection{The cap}
+\begin{setting}\label{size}
+In Setting~\ref{norms} take in \eqref{cylinder}
+\[
+ K_1=16,\quad B_1=2^{10},\quad G_1=\cq^4,\quad g_1=2^{-12},\qquad
+ L_1=(64(B_1+1)/\eta)^2.
+\]
+Define
+\begin{equation}\label{sizes}
+\begin{gathered}
+ D''_0=2+\cq+G_1+L_1+\tau_1+Z_1+\eta^{-1},\qquad \cdl=\Phi^{\circ2}(D''_0),\\
+ \mathsf m=256\cdl,\qquad \cm=8\cq\cdl^2,\qquad 0<\delta\le2^{-\mathsf m}.
+\end{gathered}
+\end{equation}
+\end{setting}
+
+On the moving cap the orthogonality condition supplies the three small averages in
+Lemma~\ref{product}.
+\begin{lemma}\label{capinv}
+In Setting~\ref{size} let $F'\in\yy_0$ be invariant and vanish on $3\rad/4<r\le\rad$.
+The zero initial and lateral data problem on $r\le\rad$
+\begin{equation}\label{dir}
+ \lin_0 k=F'+\col_0(\com_0(k)-\pr_0F')
+\end{equation}
+has a unique $W^{2,1}_{14}$ solution on each slab $[0,t_4]$, $0<t_4<T_1$,
+in coordinates fixing the boundary by dilation.
+These solutions agree and satisfy $\pr_0k=0$ and, with $A=\|F'\|_{\yy_0}$,
+\begin{equation}\label{capest}
+ M_0:=\sup_{r\le\rad}|k|/\wt\le\cdl^2 A,\qquad
+ X_c:=\|k\|_{\xx_2(r\le\rad/2)}\le4\cq\cdl^2 A .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\noindent\textit{Step 1.} Fix such a slab. Dilation makes the disk bundle fixed.
+In a finite atlas the principal symbol is scalar and uniformly parabolic; the integral
+term $\col_0\com_0$ maps $L^{p_2}_t W^{1,p_2}_x$ boundedly to $L^{p_2}$, $p_2=2,14$, by the compact
+fiber formula in Lemma~\ref{projected}. These bounds may depend on $\delta$ and the slab.
+Interpolate from a fixed connection heat operator to $\lin_0-\col_0\com_0$.
+Localize as in \cite[Theorems 4.1, 4.2 and proof of Theorem 4.3, (4.3)]{BC}, componentwise:
+the flattened principal coefficients are smooth, hence of vanishing mean oscillation,
+and the first-order matrices and fiber term are absorbed by spatial interpolation.
+This gives the $W^{2,1}_{14}$ estimate with an additional $L^{14}$ norm of $k$.
+The $L^2$ energy inequality gives uniqueness along the interpolation by absorbing first
+derivatives into the spatial energy and a multiple of $\|k\|_2^2$. Compactness into
+$L^{14}$ removes the additional norm by contradiction. The fixed operator is onto by
+Dirichlet eigenfunction expansion for compactly supported smooth sources and density.
+Continuity gives existence. Applying $\pr_0$ distributionally by the smooth compact
+cutoff gives the zero-data circle heat equation for $\pr_0 k$. Uniqueness gives invariance
+and consistency on nested slabs.
+
+Parabolic Sobolev embedding in dimension five gives first spatial derivatives locally
+H\"older of exponent $1/4$, so the integral source is locally $C^\alpha$, also at the
+initial face. Localize spatially and put lower terms on the right; cut off in time or
+use the zero trace. The source vanishes near the new sides. The scalar solution from
+\cite[Theorems 4.9, 4.28 and 5.14]{L} agrees by uniqueness, giving classical regularity
+on these charts.
+
+\par\noindent\textit{Step 2.} We claim
+\begin{equation}\label{localcap}
+ X_c\le\cq(M_0+A)+\cq\sqrt\delta X_c,\qquad
+ |\lin_0k|\le\cq(A+\sqrt\delta X_c)\wt/\sigma^2 .
+\end{equation}
+Use \eqref{capsource}. A fourfold enlargement centered at $r\le\rad/2$ lies in
+$r<3\rad/4$. Divide axial length and time by $\sigma_*,\sigma_*^2$ and the pulled-back
+metric by $\sigma_*^2$. The principal matrix is its inverse. The fiber chart unit is
+in $[\sigma_*/4,2\sigma_*]$; \eqref{disk} and the annular factors in $[1/16,16]$
+give fiber eigenvalues in $[2^{-28},2^{28}]$. The shift has fiber norm at most
+$|\psi_z|\sigma/2\le2^{7402}c_*\le1$ by \eqref{eh}, also after rotation since
+$|\mathfrak y'|=|r^2/D-1|\sigma/2$. In the product of the unit axial metric and the normalized fiber metric,
+the shear subtracting the shift times the axial component and its inverse
+each have operator norm at most two.
+Thus the inverse spectrum is
+in $[2^{-30},2^{30}]$, unchanged by parabolic dilation. Normalized first space and
+time derivatives of the metric entries cost $\cv$ by Lemma~\ref{coeff}. Inverse
+derivatives cost $5\cdot2^{60}\cv$, giving entrywise parabolic Lipschitz constant
+$2^{65}\cv$ by spatial segments and time increments at most one. All coefficient bounds
+in Lemma~\ref{schauder} are at most $\Phi(\cv)$. For enlarged charts use the short-pair
+comparison of Lemma~\ref{projected}. Returning to the original scale through two derivatives
+costs at most $(16\cv/\kappa)^4$ including frame changes. The product with
+$\mathcal S(\Phi(\cv))$ and the source bound in \eqref{capsource} is at most $\cq$.
+
+On $16\lambda\le\sigma$, $r\le\rad$, the scalar norm inequality for \eqref{dir} has
+supersolution $\wt$ with margin $\wt/(2\sigma^2)$ before the inhomogeneous term.
+Indeed the radial Laplacian $r^{-3}\partial_r(rD\partial_r)$ gives
+\begin{equation}\label{radial}
+ \Delta_{h_\mu}D=8,\qquad |\nabla^{h_\mu}D|^2=4r^4/D .
+\end{equation}
+Thus $-D\Delta_{h_\mu}\wt/\wt\ge15/16$. In the norm inequality the intrinsic curvature
+costs at most $8\sigma^2|\Rm_{h_\mu}|=8\sqrt{384}(\lambda/\sigma)^4$ by the block in
+Lemma~\ref{product}. The remaining cost in these units is at most
+$\mathsf E(s_4+s_4^2+s_4^3)$, $s_4=\sigma\bb^{-2}\le8c_*$, by the untapered bounds
+in Lemma~\ref{coeff}. Indeed $\nabla^{h_\mu}\shp$ gives the first power, $D_z\shp$,
+$\shp^2$, the material metric derivative and axial and time derivatives of $\wt$ the
+second, and the mixed bracket costs $\sigma^2\lambda\bb^{-6}\le s_4^3$. This leaves
+more than $1/2$.
+
+\par\noindent\textit{Step 3.} Take $M_0,X_c,A$ over $[0,t_4]$. If $M_0=0$ the estimate
+is immediate. Otherwise divide $k,F'$ by $M_0$, retaining the notation for their norms.
+Thus $M_0=1$. Suppose
+$A\le\cdl^{-2}$. Then $X_c\le4\cq$ since $\cq\sqrt\delta<1/4$. At any $(z_*,t_*)$, $0<t_*\le t_4$,
+divide lengths by $\lambda_*$ and time by $\mu_*$. Keep inner angles and $y_4=r/\lambda_*$
+fixed, set $\rho=(1+y_4^4)^{1/4}$ and $\wt_*=\bb_*^\ell\lambda_*^{-d_1}$, and divide
+the pulled-back covariant tensor by $\mu_*\wt_*$, obtaining $\widetilde k$. Freeze the
+period to its central value and its positive jets to zero. This gives the product of
+Lemma~\ref{product} on its cylinder with $t_b=\max\{-\tau_1,-t_*/\mu_*\}$.
+At $t_*=0$ the core bound holds by the initial data.
+
+On the rescaled cylinder the changes of $\bb/\bb_*,\mu/\mu_*$ from one and of the angle from its central
+value are at most $(D''_0)^4\sqrt\delta$. First bound the relative change of $\bb$ by
+$2^{322}(Z_1+\sqrt{\tau_1})\sqrt\delta$ and then integrate \eqref{jets}. For $1\le j=i+2l\le4$ we have
+\[
+ (\lambda_*\rho)^j|\partial_z^i\partial_t^l\pa_0|/\mu_*
+ \le 2^{7420}(2^{322}L_1\sqrt\delta)^j\le(D''_0)^8\sqrt\delta .
+\]
+Here
+$\sqrt\delta\le\cdl^{-4}$. The cylinder lies inside $\rad_1/2$ since
+$\lambda_*/\rad_1\le2^{326}c_*^{-1}\delta^{3/8}$ and
+$2^{328}c_*^{-1}L_1\delta^{3/8}<1$. The enlarged chart bounds follow with
+$2L_1,2Z_1,2\tau_1$ and centers inside $\rad/2$.
+
+The vertical eigenvalue ratios are $D/(\mu_*^2+r^4)^{1/2}$ and its inverse. Their
+deviations and the shift, of norm at most $2\lambda_*L_1|\psi_z|$, are bounded by
+$(D''_0)^8\sqrt\delta$. Thus relative tensor norms differ by at most a factor two and
+$|\widetilde k|\le B_1\rho^{-d_1}$ since $(1+(D''_0)^4\sqrt\delta)^\ell<2$.
+For $\rho\le K_1+1$ conversion of the first derivative bound $4\cq$ to the frozen
+connection costs at most $\Phi(\cv)^2\wt/(\wt_*\rho)\le4\Phi(\cv)^2$, giving $G_1$.
+
+In the same chart multiply both operators by the square of the local length scale.
+In ordinary reference components one needs at most three axial derivatives and one
+further derivative of the time jet. Integrate the coefficient derivative on the segment
+from the frozen to the moving jets. After factoring $\sqrt\delta$ the input differences
+cost $(D''_0)^8$; the count in Lemma~\ref{coeff}, including this power, is below $2^{120}$
+operations. Annular rotations are orthogonal at the center and their derivatives have the
+same positive jet bounds. Thus the scaled coefficient differences cost
+$\Phi(D''_0)\sqrt\delta$. By \eqref{localcap}, converting back to central time with
+$\mu_*/\sigma^2\le2/\rho^2$ gives
+\[
+ |\mathscr H\widetilde k|\le\cdl(A+\sqrt\delta)\le\eta/(16\tau_1L_1).
+\]
+Indeed the factors $4\cq,4\cq^2$, the norm comparisons, $\Phi(\cv)$ per chart change
+through two derivatives, and at most twenty-five pairs of indices with $\Phi(D''_0)$
+are covered by $\Phi^{\circ2}(D''_0)$, and $\cdl>64\tau_1L_1/\eta$.
+
+\par\noindent\textit{Step 4.} Divide the vanishing pairing by $2\pi^2\mu_*\wt_*$.
+With frozen test and cutoff one its density is, up to sign and permutation,
+$f_i(\rho)d\rho/\rho$ since $y_4^3dy_4=\rho^3d\rho$ and the mode factor is
+$2\rho^{-4}$. Through $L_1$ the cutoff is one. The integral difference costs
+$\Phi(D''_0)\sqrt\delta$ by the order-four profile of the parameter derivative including
+the raising matrix, the relative period change and $\int_1^\infty\rho^{-1-d_1}d\rho=1/d_1$.
+Beyond $L_1$ the moving mode norm is at most $4\mu_*^{-1}\rho^{-4}$ and
+$\wt/\wt_*\le4\rho^{-d_1}$ on the fiber. The bound in \eqref{average} follows since
+$\Phi(D''_0)\sqrt\delta+8L_1^{-d_1}/d_1\le\eta/8$.
+Lemma~\ref{product} now gives $|k|/\wt\le8g_1\,16^{d_1}\le1/16$ for $\sigma\le16\lambda$
+at every central base point. On the rest use Step~2 with this moving inner boundary
+and zero lateral and initial data. The maximum principle gives
+\[
+ |k|/\wt\le1/16+2\cq(A+4\cq\sqrt\delta)\le1/16+2/\cdl+8/\cdl^2\le7/32,
+\]
+a contradiction. Undoing the normalization and using \eqref{localcap} gives
+\eqref{capest} uniformly in the ending time.
+\end{proof}
+
+\subsection{Gluing}
+We solve the tensor equation modulo the reference columns.
+\begin{lemma}\label{inverse}
+After fixing the constants in \eqref{sizes} of Setting~\ref{size}, choose
+\begin{equation}\label{amplitude}
+ n_\delta=8(\mathsf m+2^{16}\cm^{10}),\qquad \delta=2^{-n_\delta} .
+\end{equation}
+On the invariant tensor spaces of Settings~\ref{caps} and~\ref{norms} there is a linear
+map $\mathcal D_0:\yy_0\to\xx_2$ of norm at most $4\cm^3$
+such that
+\begin{equation}\label{inverseidentity}
+ \pr_0\mathcal D_0 F'=0,\qquad \cp_0(\lin_0\mathcal D_0 F'-F')=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For integers $j>i>0$ let $e_{j,i}$ be the increasing transition of
+\[
+ \frac{\log(r/\rad)-(j/64)\log\delta}{((j-i)/64)|\log\delta|} .
+\]
+Put $e'=e_{7,6}$, $m_3=e_{5,4}$, $i'=e_{3,2}$. In these annuli $\sigma\asymp r$ and
+positive scaled derivatives through order four cost $C/|\log\delta|$ since derivatives
+of the two logarithms cost inverse powers of $r,\bb$, respectively. This includes the
+edges by constancy. On the support of $e'$ through $3\rad$,
+\[
+ r\bb^{-2}\le12c_*,\qquad \mu^2/r^4\le C\delta^{25/16}\bb^{20}
+\]
+by $r\ge\delta^{7/64}c_*\bb^3$. In rotating flat coordinates the metric error through
+scaled order four and $r$ times the time field error through order three cost $C\mu^2/r^4$,
+by the factorizations in Lemma~\ref{coeff} and \eqref{jets}, including the taper.
+Beyond $3\rad$ the operator is flat. Thus for $\mathscr L_{\flat}=\partial_t-\Delta_0$,
+with $\Delta_0$ acting componentwise in flat product coordinates, the scaled $C^\alpha$ coefficients of $e'(\lin_0-\mathscr L_{\flat})$ cost
+$C\delta^{25/16}$ by first space and time differences. On exterior cylinders $r$ remains
+comparable even when $\bb<r$. By the chart and cutoff bounds of Lemma~\ref{coeff},
+including $64/(j-i)\le64$ and the overlap comparison of Lemma~\ref{projected}, the
+prefactors here, for both commutators and for input and output multiplication are at
+most $\cq\le\cm$ in the respective norms.
+
+The source $(1-m_3)F'$ is supported in $r<3\rad/4$. Let $k_c$ solve \eqref{dir}
+with this source, and put
+$k_e=\mathcal D_2(m_3F')$, extending the input by zero to the axis. Put
+$\mathcal T F'=(1-i')k_c+e'k_e$ by zero extension. The two solution operators cost
+at most $\cm$ by Lemmas~\ref{flat} and \ref{capinv}. For $k_c$ we use only $X_c$, since
+$1-i'$ vanishes from $r=\delta^{2/64}\rad<\rad/2$ on. We have $\pr_0\mathcal T=0$
+since $e'=i'=0$ near the projection support. Put $\mathbf c(z,t)=\com_0(k_c)-\pr_0((1-m_3)F')$.
+Since $(1-i')(1-m_3)=1-m_3$, $e'm_3=m_3$ and $(1-i')\col_0=\col_0$, we have
+\begin{align*}
+ \lin_0\mathcal T F'&=F'+\col_0 \mathbf c+\mathcal E_0' F',\\
+ \mathcal E_0' F'&=[\lin_0,1-i']k_c+[\lin_0,e']k_e+e'(\lin_0-\mathscr L_{\flat})k_e .
+\end{align*}
+Each error uses an input cutoff, an inverse and an error operator. Consequently
+\[
+ \|\mathcal T\|\le2\cm^3,\quad
+ \|\mathcal E_0'\|\le\cm^3(2/|\log\delta|+\delta^{25/16})
+ \le5\cm^3/n_\delta\le1/4
+\]
+by $\log 2\ge1/2$. The Neumann series gives $\mathcal D_0=\mathcal T(1+\mathcal E_0')^{-1}$.
+\end{proof}
+
+\section{The Ricci flow on the resolution}
+\subsection{The period and tensor equations}
+The moving pairing removes the error in the fixed three-dimensional space on each fiber.
+\begin{lemma}\label{fixed}
+In Setting~\ref{size} with \eqref{amplitude}, set $C_1=16\cm^4$,
+$A_*=C_1\delta^{11/8}$, $B_*=\delta^{5/4}$. There are invariant split components $k$
+and a period $\pa=\pa_0+v_1$ with $\|k\|_{\xx_2}\le2A_*$, $\|v_1\|_{\un}\le B_*$,
+$\pr_{\pa}k=0$, $G/2\le q\le3G/2$, for which \eqref{operators} has zero right side.
+\end{lemma}
+\begin{proof}
+Both radii are dyadic since eight divides $n_\delta$.
+Take the product of the closed balls of radii $A_*,B_*$ in the invariant part of $\ker\pr_0\subset\xx_2$
+and $\un$, with the maximum of the normalized norms. For inputs $k^\circ,v_1$ put
+$k=\cp_{\pa}k^\circ$ and define the outputs
+\begin{equation}\label{map}
+\begin{aligned}
+ (k^\circ)'&=\mathcal D_0(-\er_{\pa}+\nonl_{\pa}(k)+\lin_0 k^\circ-\lin_{\pa}k),\\
+ v_1'&=-\pi^{-2}\mathcal D_1(\mathsf O_\psi\com_{\pa}(k)-\mathsf O_\psi\pr_{\pa}\nonl_{\pa}(k)+\cdl_1).
+\end{aligned}
+\end{equation}
+Lemma~\ref{inverse} puts the first output in $\ker\pr_0$. All operations preserve the required symmetries. Write $e''=B_*/\delta=\delta^{1/4}$,
+$\mathfrak d$ for input distance. Then $\kappa_1\le e''\mathfrak d$. All prefactors in Lemmas~\ref{coeff}
+and \ref{projected} are at most $\cm$. Since $\cp_0k^\circ=k^\circ$,
+$\|k-k^\circ\|\le\cm e'' A_*$ with difference at most $2\cm e'' A_*\mathfrak d$ by subtracting
+the two factors. Hence $\|k\|\le2A_*$ with difference at most $2A_*\mathfrak d$ as $2\cm e''\le1$.
+By the metric comparison in Lemma~\ref{coeff},
+$|k|_{G_{\pa}}\le\tfrac43|k|_{G_{\pa_0}}
+  \le\tfrac83\cv C_1\delta\le2\cm C_1\delta\le1/2$
+in the fixed splitting. For
+$(\lin_0-\lin_{\pa})k^\circ-\lin_{\pa}(k-k^\circ)$ the bounds are
+$2\cm^2 e'' A_*$ and $(2\cm e''+2\cm^2e''+\cm^2(e'')^2)A_*\mathfrak d\le5\cm^2e'' A_*\mathfrak d$.
+For the quadratic term they are $4\cm\delta^{-3/8}A_*^2$ and $8\cm\delta^{-3/8}A_*^2 \mathfrak d$.
+Thus the normalized first size and Lipschitz bounds are respectively
+\[
+ 1/4+8\cm^5e''+16\cm^4C_1\delta,\qquad
+ e''/4+20\cm^5e''+32\cm^4C_1\delta,
+\]
+where $1/4=4\cm^4/C_1$. Apart from the constant $1/4$ both cost at most
+$2^{10}\cm^8 e''$. For the second output the three difference factors in
+\eqref{projectedbounds} cost $(2+2e'')A_*\mathfrak d$, $(4+4e'')A_*^2\mathfrak d$, $e''\mathfrak d$.
+Both normalized bounds are therefore at most
+\[
+ \cm^2(4C_1\delta^{63/256}+8C_1^2\delta^{191/256}+\delta^{319/256})
+ \le2^{12}\cm^{10}\delta^{63/256}.
+\]
+Since $2^{n_\delta/8}\ge n_\delta/8$, both error bounds are at most
+$2^{15}\cm^{10}/n_\delta\le1/16$, also justifying the two smallness inequalities above.
+Thus \eqref{map} preserves the balls and is a contraction.
+
+At the fixed point \eqref{inverseidentity} puts $\er_{\pa}+\lin_{\pa}k-\nonl_{\pa}(k)$
+in the image of $\col_0$. Since $\pr_{\pa}k=0$, $\pr_{\pa}\lin_{\pa}k=\com_{\pa}(k)$.
+Apply the heat operator to the second identity of \eqref{map} and use the heat equation
+for $\pa_0$. By \eqref{comm} the first two moving pairings vanish. The third vanishes
+by Setting~\ref{caps}. Since $\|\pr_{\pa}\col_0-1\|\le\cm e''<1$, the equation holds.
+\end{proof}
+
+\subsection{Smooth realization}
+The split equation suffices even though the change of frame uses a first derivative of
+the period. By split curvature we mean the curvature computed in the frame of
+Lemma~\ref{coeff} using \eqref{connection} and its first covariant derivative. This
+uses only second parabolic jets of the period and tensor.
+\begin{lemma}\label{smooth}
+For the solution of Lemma~\ref{fixed} there is a smooth Ricci flow on $N$ for
+$T_1/2\le t<T_1$ with slices isometric to $q$. Locally in time one can choose
+$C^{2,1}$ slice isometries carrying the split curvature to the flow curvature and
+transporting scalar heat inequalities for $C^{2,1}$ functions with operator $\su-W_q-\Delta_q$.
+\end{lemma}
+\begin{proof}
+On a compact slab in $(0,T_1)$ approximate $\pa,k$ in the fixed split bundle by smooth
+$\pa_j,k_j$ by convolution and partitions on a slightly larger slab. There is convergence
+in $C^{2+\beta}$ for $0<\beta<\alpha$. Write $\widetilde q_j=G_{\pa_j}+k_j$ and
+$\mathfrak D_j=\su_{\pa_j}-\partial_t-W_{\widetilde q_j}$ in a fixed smooth trivialization. These metrics
+are uniformly elliptic for large $j$ and their ordinary first spatial derivatives and
+$\mathfrak D_j$ are bounded in $C^\beta$. Indeed the frame change uses only first axial jets.
+By Lemma~\ref{coeff} and \eqref{connection}, reducing $\beta$ if necessary,
+\[
+ E_j'=(\partial_t+\lie_{\mathfrak D_j})\widetilde q_j+2\Ric_{\widetilde q_j}\longrightarrow0\quad\text{in }C^\beta.
+\]
+All split expressions involve only second parabolic jets, and ordinary components of
+this tensor are obtained algebraically. The same connection formulas and one derivative
+of \eqref{connection} give uniform convergence of the curvatures to the split curvature.
+
+Fix a smooth target metric $\bar h$ on $N$. Starting at any $t_1$ solve
+$(\partial_t+\mathfrak D_j)\Psi_j=\tau_{\widetilde q_j,\bar h}(\Psi_j)$, $\Psi_j(t_1)=\id$, with $\tau$ the tension
+field. In $\Psi_j(x)=\exp_x^{\bar h} \mathfrak f_j(x)$ the section differential of the exponential
+multiplies both top derivatives, leaving principal operator
+$\partial_t-\widetilde q_j^{ab}\nabla_a^{\bar h}\nabla_b^{\bar h}$. The lower terms are smooth in the
+section and gradient with uniformly $C^\beta$ coefficients. The zero-initial inverse
+is uniformly bounded from $C^\beta$ to $C^{2+\beta}$ by the local estimates of
+Lemma~\ref{capinv}, Step~1, on a finite atlas, the norm inequality with fixed connection
+and continuity from the connection heat operator. On shorter intervals extend the
+coefficients and sources by their end values for the Cauchy estimate. On an interval of
+length $\Delta t'\le1$, a section $\mathfrak f$ with zero initial value satisfies
+\[
+ \|\mathfrak f\|_{C^\beta}+\|\nabla^{\bar h}\mathfrak f\|_{C^\beta}
+ \le C(\Delta t')^{(1-\beta)/2}\|\mathfrak f\|_{C^{2+\beta}}
+\]
+by spatial interpolation and
+the square-root time estimate for the gradient. First take the solution radius larger
+than twice the inverse bound applied to the lower terms at zero, then $\Delta t'$ small.
+Composition with the inverse contracts this ball uniformly. The differential is close
+to the identity, so $\Psi_j$ is a covering, one-sheeted by the induced map on fundamental
+groups since it is homotopic to the identity.
+
+For $\widetilde g_j=(\Psi_j)_*\widetilde q_j$ the transported drift is
+$(\partial_t \Psi_j+d\Psi_j\mathfrak D_j)\circ \Psi_j^{-1}=\widetilde g_j^{ab}(\Gamma(\bar h)-\Gamma(\widetilde g_j))_{ab}$.
+Thus by \eqref{connection}
+\[
+ (\partial_t-\widetilde g_j^{ab}\nabla^{\bar h}_a\nabla^{\bar h}_b)\widetilde g_j
+ =\mathcal B_{\bar h}(\widetilde g_j,\nabla^{\bar h}\widetilde g_j)+(\Psi_j)_*E_j'
+\]
+with smooth lower expression. The coefficients and right side are uniformly $C^\beta$
+since first derivatives of $\widetilde g_j$ use at most second derivatives of $\Psi_j$. The last
+term tends to zero in a smaller exponent. Interior estimates give uniform $C^{2+\beta}$
+bounds on compact subintervals after $t_1$. Passing to a subsequence at a smaller exponent,
+$\Psi_j\to\Psi$ and $\widetilde g_j\to\Psi_*q$ in $C^{2,1}$ on these subintervals. The uniform
+closeness of $d\Psi_j$ to the identity keeps $\Psi$ a diffeomorphism on each slice.
+The limit metric solves the equation without the last term, hence is smooth inside by
+difference quotients and iteration. Its curvature is the transported split curvature by
+uniform convergence. The $C^{2,1}$ limit map satisfies the drift identity by passage in
+first derivatives, hence transports the stated scalar inequalities.
+
+Pull back by the smooth transported drift on closed interior subintervals. The common
+duration gives such intervals covering each compact slab. In an overlap compose the
+slice identifications at an interior time. This $C^2$ isometry of smooth metrics is
+smooth by exponential coordinates. Join using that time-independent isometry: spatial
+jets agree and the equation successively identifies every time derivative.
+After pullback the identifications $I_t$ from the split metric satisfy
+$\partial_t I_t+dI_t(\su-\partial_t-W_q)=0$ in the fixed trivialization.
+At the joining time they agree as spatial maps after the same isometry,
+so their spatial derivatives through order two and their time derivatives agree. Exhaustion
+from $T_1/2$ gives the asserted flow.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A]
+Let $g(t)$ be the flow of Lemma~\ref{smooth}. In $D$ and $h_\mu$ take $\mu=|\pa|$.
+For $\rad\le r\le3\rad$ the annular bounds in Lemma~\ref{coeff}
+give $|\Rm_G|\le C\mu^2r^{-6}\le C\delta^2\bb^{14}$; beyond this $G$ is flat.
+The change of curvature is bounded by \eqref{connection} since
+$|\nabla^j k|\le C\wo r^{-j}$ for $j\le2$ and $\wo/r^2\le C\bb^{73/8}$ for
+$\rad\le r\le\bb$, at most $Cr^{\ell-d_1-2}$ for $r\ge\bb$.
+On $r\le\rad$, \eqref{defect} and the shape estimates give
+$D|\Ric_G|\le C\mu\bb^{-4}\le C\bb^{12}$. Since $\wt\le C_\delta\bb^{11}$,
+\begin{equation}\label{ricA}
+ D|\Ric_q|+\sqrt D|W_q|\le C_\delta\bb^{11} .
+\end{equation}
+Away from $\bb=0$ full curvature is bounded by the positive period lower bound.
+
+By \eqref{jets} and $\|v_1\|_{\un}\le B_*$,
+$|\partial_z^i\partial_t^j\pa|/\mu\le C\bb^{-2(i+2j)}$ for $1\le i+2j\le2$.
+Put $V'=\bb^{12}D^{-1/2}$. It is $C^{2,1}$ on each compact time slab, also at the bolt
+since $r^4$ is smooth in the disk coordinates. By \eqref{radial}, $-\Delta_{h_\mu}V'\ge V'/D$.
+Minimality and the geodesic lift give $\Delta_G V'=\Delta_{h_\mu}V'+\partial_z^2V'$,
+$\su V'=\partial_t V'$. First and second axial derivatives cost $C\bb^{-2},C\bb^{-4}$,
+the time derivative $C\bb^{-4}$. Thus $(\su-\Delta_G)V'\ge(1-C\bb^2)V'/D$
+since $D\le C\bb^6$. Also $\sqrt D|\nabla V'|+D|\nabla^2V'|\le CV'$ by the unit core
+and radial annular formulas; mixed derivatives including shape cost $C\bb^{-2}/\sqrt D$.
+Since $|k|_G\le C_\delta\bb^{11}$ and
+$(\Delta_q+W_q)V'=q^{ij}\nabla^G_i\nabla^G_j V'$ by \eqref{connection},
+the change from $\Delta_G V'$ is at most $C_\delta\bb^{11}V'/D$.
+Thus for fixed $\delta$ and small $\bb$,
+\[
+ (\su-W_q-\Delta_q)V'\ge V'/(2D),\qquad V'\le C_\delta\bb^{7/2} .
+\]
+The ratio of $V'/D$ to $\bb^{22}D^{-2}$ is $\bb^{-10}\sqrt D\ge c_\delta\bb^{-3/2}$.
+The heat operator applied to a fixed multiple of $V'$ therefore dominates $2|\Ric_q|^2$.
+Transfer the comparison by Lemma~\ref{smooth} and use the scalar equation
+\cite[Corollary~7.5]{H}. Add a constant dominating $R$ initially, on $r=\rad$ and
+on $\bb=b_*$ for fixed small $b_*>0$. Apply the maximum principle on the cap for
+$\bb\le b_*$ on each compact time truncation, continuing over the matching slices.
+The bolt is interior. This bounds $R$ above, and its minimum is nondecreasing.
+
+Over $z=0$ the bolt is totally geodesic in the fiber as the fixed set of the Hopf
+circle. Its curvature is $4/\mu$: the map $p\mapsto p^{-1}\mathbf i p$ to the unit
+sphere kills $\mathbf i p$ and sends $\mathbf j p,\mathbf k p$ to
+$2p^{-1}\mathbf k p,-2p^{-1}\mathbf j p$. The Gauss change is $O(\bb^{-4})$.
+All components of $\mu\Rm_G$ in orthonormal frames are bounded there by the unit fiber
+and the bounds on $\shp,\nabla^{h_\mu}\shp,D_z\shp$. The scaled change under $k$ is
+$O_\delta(\bb^{11})$ by \eqref{connection}, also for sectional curvature.
+At zero the terminal expansion and $|v_1|=O_\delta(\bb^{37/2})$ give, for the transported
+bolt plane $\Pi_t$,
+\[
+ \lim_{t\uparrow T_1}\frac{\mu(0,t)}{(T_1-t)^8}=\frac{\delta\,16!}{2^8\,8!},\qquad
+ \lim_{t\uparrow T_1}(T_1-t)^8\sec_{g(t)}(\Pi_t)=\frac{2^{10}\,8!}{\delta\,16!}.
+\]
+Thus $\max_N|\Rm|\ge(2^9\,8!/(\delta\,16!))(T_1-t)^{-8}$ for all sufficiently late
+times, excluding smooth extension. Translate $T_1/2$ to zero, so $T_*=T_1/2$.
+A flat torus factor preserves the equation and both curvature norms by product splitting.
+\end{proof}
+
+\section{The doubly warped equations}
+\subsection{The radial coordinate}
+\begin{setting}\label{warped}
+Let $g_6,g_3$ be round metrics of sectional curvatures $2/5,1$ on $S^6,S^3$.
+On $S^6\times S^4$ use $g=ds^2+a^2g_6+b^2g_3$ with $s$ arclength from the north
+pole in the four-sphere. At that pole $b=0$, $b_s=1$, $a>0$. Uniqueness preserves
+the rotations of $S^6$ and those of $S^4$ fixing both poles, hence this form.
+Scalar operators below act on invariant functions. Where $x_s>0$ from the pole put
+\begin{equation}\label{area}
+\begin{gathered}
+ H=a^2,\qquad V=a^4,\qquad x=ab,\qquad \mathsf{F}=V-x^2,\qquad {\mathsf j}=\sqrt f=x_s/a,\\
+ g=H^{-1}h+Hg_6,\qquad h=dx^2/f+x^2g_3 .
+\end{gathered}
+\end{equation}
+\end{setting}
+The dimensions $(6,3)$ occur in \cite[Remark~4.14]{BDGW}. A positive constant $\mathsf{F}$
+and $f=1$ give a smooth Ricci-flat cap. Indeed the horizontal Ricci tensor and
+the six-sphere eigenvalue are
+\begin{equation}\label{ricB}
+ \Ric(g)|_{TS^4}=\Ric(h)-V^{-1}\nabla_h^2 V+\frac{\Delta_h V}{4V}h,
+ \qquad \lambda_6=H^{-1}(2-\Delta_h V/4).
+\end{equation}
+For $\phi_4=\log(V)/4$, $\widetilde h=e^{-2\phi_4}h$, the warped product formulas give
+$\Ric(\widetilde h)-6(\nabla_{\widetilde h}^2\phi_4+d\phi_4\otimes d\phi_4)$ and
+$2e^{-2\phi_4}-\Delta_{\widetilde h}\phi_4-6|d\phi_4|_{\widetilde h}^2$. Substitution of the conformal connection
+gives \eqref{ricB}. In fixed base coordinates
+\[
+ V_t=H(\Delta_h V-8),\qquad h_t=-2H\Ric(h)+2H^{-1}(\nabla_h^2V-2h).
+\]
+Passing to $x$ adds Lie derivatives by $\mathfrak X\partial_x$. The angular eigenvalues
+of $\Ric(h),\nabla_h^2V$ are $-f_x/(2x)+2(1-f)/x^2,fV_x/x$. Keeping the angular
+coefficient $x^2$ determines the field. The radial volume density is $Hx^3/\sqrt f$
+up to a constant, so the spatial part $\mathcal D$ of scalar heat flow includes this drift:
+\begin{equation}\label{drift}
+\begin{aligned}
+ \mathfrak X&=H(-f_x/2+2(1-f)/x)-(fV_x-2x)/H,\\
+ \mathcal D&=Hf\partial_{xx}+\big(H(f+2)/x+2x/H\big)\partial_x .
+\end{aligned}
+\end{equation}
+Substituting $V=x^2+\mathsf{F}$ gives
+\begin{equation}\label{height}
+ \mathsf{F}_t=Hf\mathsf{F}_{xx}+\frac{(4-3f)x^2+(f+2)\mathsf{F}}{xH}\mathsf{F}_x-f\mathsf{F}_x^2/H+4(f-1)\mathsf{F}/H .
+\end{equation}
+At $\mathsf{F}=0$, $f=1$, $2\sqrt x$ is the cone radius and the link metric is
+$(g_6+g_3)/4$. The linearized height equation is $\mathsf{F}_t=(x\mathsf{F}_x)_x$, with stationary
+solutions spanned by $1,\log x$. Thus the relative variation $\mathsf{F}/x^2$ has the two
+radial terms $(2\sqrt x)^{-4}$ and $(2\sqrt x)^{-4}\log(2\sqrt x)$.
+
+\subsection{Slopes}
+For Setting~\ref{warped} define
+\begin{equation}\label{slopes}
+\begin{gathered}
+ l=a_s/a,\quad {\ell_b}=b_s/b,\quad U=1+\mathsf{A}=2Hl/b,\quad {\mathsf j}=b(l+{\ell_b}),\\
+ \theta=b^2/(2H)=x^2/(2V),\qquad Y=(1-{\mathsf j})/\theta-\mathsf{A},\qquad Z'=\mathsf{A}+Y,\\
+ \mathscr B=\partial_t-\partial_s^2-(2l+5{\ell_b})\partial_s .
+\end{gathered}
+\end{equation}
+In arclength formulas $\partial_t$ fixes manifold points. Both slopes $\mathsf{A},Y$ are smooth
+even at the pole since $a$ is even, $b$ odd and ${\mathsf j}=1+O(s^2)$. They satisfy
+\begin{equation}\label{reaction}
+\begin{aligned}
+ H\mathscr B \mathsf{A}&=U(2-\theta Z')Z',\\
+ H\mathscr B Y&=-4Y+4\mathsf{A}^2+(3+\theta(1-Y))(Z')^2,\\
+ \mathscr B H&=-4-2U{\mathsf j}+4\theta U^2,\qquad H_s^2=2\theta H U^2 .
+\end{aligned}
+\end{equation}
+Indeed for $D_g=\partial_t-\Delta_g$ the tangential equations give
+$D_g\log a=-2/H$, $D_g\log b=-2/b^2$, and the radial equation gives
+$[\partial_t,\partial_s]=-(6a_{ss}/a+3b_{ss}/b)\partial_s$. Differentiate using
+$\Delta_g=\partial_s^2+(6l+3{\ell_b})\partial_s$ to get
+\[
+ D_g l=(4/H-6l^2-3{\ell_b}^2)l,\qquad D_g {\ell_b}=(4/b^2-6l^2-3{\ell_b}^2){\ell_b} .
+\]
+Divide $l$ by $b/(2H)$ for the first equation. For $D_{\ell_b}=D_g+2{\ell_b}\partial_s$,
+\begin{align*}
+ D_{\ell_b}(1-{\mathsf j})&=2b^{-2}(-(1-{\mathsf j}^2)({\mathsf j}-2\theta U)+4\theta^2U(U{\mathsf j}-1)),\\
+ D_{\ell_b}\theta&=4\theta b^{-2}(2\theta-1+\theta U{\mathsf j}-2\theta^2 U^2).
+\end{align*}
+Since $\theta_s/\theta=2({\ell_b}-l)$, $D_{\ell_b}(\theta Z')=\theta\mathscr B Z'+Z'D_{\ell_b}\theta$.
+Substitute ${\mathsf j}=1-\theta Z'$ and subtract the first equation. The last identities follow
+by the product rule. In the $x$ coordinate the spatial part of $\mathscr B$ with diffusion sign
+is, by adding $2({\ell_b}-2l)x_s$ to the drift of \eqref{drift},
+\begin{equation}\label{slopedrift}
+ Hf\partial_{xx}+\big(H(3f+2)/x+(2-3{\mathsf j}U)x/H\big)\partial_x .
+\end{equation}
+We use the identities
+\begin{equation}\label{algebra}
+\begin{gathered}
+ H_x=xU/(H{\mathsf j}),\quad J=\mathsf{F}_x/(2x),\quad {\mathsf j}(1+J)=U,\quad
+ {\mathsf j}=\frac{1+\theta-\theta Y}{1+\theta(1+J)},\\
+ \mathsf{F}_x=2x(\mathsf{A}+\theta Z')/{\mathsf j},\qquad \mathsf{A}=\frac{J-\theta(1+J)Y}{1+\theta(1+J)} .
+\end{gathered}
+\end{equation}
+Extend $J$ evenly to the pole. The formulas solving for ${\mathsf j},\mathsf{A}$ require
+$1+\theta(1+J)\ne0$; after clearing this denominator they hold without restriction.
+
+\subsection{The growing and neutral coefficients}
+\begin{setting}\label{rescaled}
+In Setting~\ref{warped} for $0\le t<T$ put
+\begin{equation}\label{variables}
+\begin{gathered}
+ u=T-t,\quad {\mathsf y}=x/u,\quad \mathfrak{t}=-\log u,\quad H_0=(x^2+u^4)^{1/2},\\
+ w=\mathsf{F}/u^4,\quad a_1=\mathsf{A}/u^2,\quad v=Y/u^2,\quad b_1=v/{\mathsf y},\quad h_1=H/u .
+\end{gathered}
+\end{equation}
+We use $b_1$ and the cone equations only for ${\mathsf y}>0$.
+In the variables \eqref{variables}, at the cone \eqref{height}, \eqref{reaction} and \eqref{slopedrift} linearize to
+\begin{equation}\label{model}
+ w_{\mathfrak{t}}={\mathsf y}w_{{\mathsf y}{\mathsf y}}+(1-{\mathsf y})w_{\mathsf y}+4w,\quad
+ v_{\mathfrak{t}}={\mathsf y}v_{{\mathsf y}{\mathsf y}}+(4-{\mathsf y})v_{\mathsf y}+(2-4/{\mathsf y})v .
+\end{equation}
+Thus $(b_1)_{\mathfrak{t}}={\mathsf y}(b_1)_{{\mathsf y}{\mathsf y}}+(6-{\mathsf y})(b_1)_{\mathsf y}+b_1$ in the linearization.
+For $\iota=0,5$ set
+\begin{equation}\label{laguerre}
+ d\mu_\iota={\mathsf y}^\iota e^{-{\mathsf y}}d{\mathsf y},\quad
+ L_i^{(\iota)}=\sum_{j_0=0}^i(-1)^{j_0}\binom{i+\iota}{i-j_0}{\mathsf y}^{j_0}/j_0!,\quad
+ h_i^{(\iota)}=(i+\iota)!/i!,\quad P=L_4^{(0)} .
+\end{equation}
+Put $\gamma=1/100$, $s_0=u^\gamma$, $S_0=u^{-\gamma}$. For $0<u<1$ and
+$[us_0,uS_0]$ in the northern chart, define $c_i,\widetilde c_i$ for integers $i\ge0$ by integrating
+$w L_i^{(0)},b_1 L_i^{(5)}$ against the corresponding measures on $[s_0,S_0]$ and
+dividing by the full squared norms $h_i^{(0)},h_i^{(5)}$, respectively. The \emph{growing coefficients} are
+$c_0,c_1,c_2,c_3,\widetilde c_0$ and the \emph{neutral coefficients} are $c_4,\widetilde c_1$.
+\end{setting}
+Indeed the Laguerre operator ${\mathsf y}\partial_{{\mathsf y}{\mathsf y}}+(1+\iota-{\mathsf y})\partial_{\mathsf y}$ has eigenvalue
+$-i$ on $L_i^{(\iota)}$ by substitution and divergence form
+$\mu_\iota^{-1}\partial_{\mathsf y}({\mathsf y}\mu_\iota\partial_{\mathsf y})$, using the density for the measure.
+Integration by parts on $(0,\infty)$ gives orthogonality, and
+$L_i^{(\iota)}d\mu_\iota=\partial_{\mathsf y}^i(e^{-{\mathsf y}}{\mathsf y}^{i+\iota})d{\mathsf y}/i!$ gives squared norm
+$h_i^{(\iota)}$ by $i$ integrations. A function in $L^2(d\mu_\iota)$ orthogonal to
+every polynomial has transform against $e^{\mathfrak z {\mathsf y}}d\mu_\iota$ analytic for
+$\Re\mathfrak z<1/2$ by Cauchy--Schwarz, with every derivative zero at zero. Fourier uniqueness
+on the imaginary axis gives completeness.
+
+\section{The five parameters}
+\subsection{Initial metrics}
+\begin{setting}\label{numbers}
+Use Setting~\ref{rescaled} with
+\begin{equation}\label{constants}
+\begin{gathered}
+ L=20,\quad M_1=10(1+4L^2),\quad B=10^3(4+M_1+L),\quad d=(100B)^{-1},\\
+ D_0=10^3,\quad R_0=10^5,\quad r_0=1/1000,\quad I=[d/2,2R_0],\\
+ K_0=2^{10^7},\quad r_1=K_0^{-200},\quad Q_*=K_0^{10^6},\quad G_*=K_0^{10000},\\
+ N_1=G_*^{24},\quad Z_*=2^{(N_1+100)^3},\qquad
+ 0<\epsilon_3\le Z_*^{-4},\qquad 0<T\le Z_*^{-1000}.
+\end{gathered}
+\end{equation}
+In particular $T<Q_*^{-10}$, $T^\gamma\le Z_*^{-10}$ and
+$[d/4,2R_0+2]\subset[T^\gamma,T^{-\gamma}]$.
+For the northern model at time zero introduce five real parameters
+$\varsigma=(\varsigma_0,\ldots,\varsigma_4)$ and on $0\le x\le2r_0$ put
+\begin{equation}\label{data}
+\begin{gathered}
+ q_1=\sqrt{{\mathsf y}^2+T^2}-T,\quad p_{\varsigma}=P+\sum_{i=0}^3\varsigma_i L_i^{(0)},\\
+ \mathsf{F}=T^4p_{\varsigma}(q_1),\quad Y=T^2\varsigma_4 q_1 .
+\end{gathered}
+\end{equation}
+For $|\varsigma|_\infty\le1/1000$ put $V=x^2+\mathsf{F}$, $H=\sqrt V$
+and take ${\mathsf j}$ from \eqref{algebra}, $f={\mathsf j}^2$.
+\end{setting}
+
+The growing coefficients themselves parametrize the initial metrics.
+\begin{lemma}\label{dataest}
+For the bounds \eqref{constants} in Setting~\ref{numbers}, for each vector in $[-\epsilon_3,\epsilon_3]^5$ there is a
+smooth initial metric depending smoothly on that vector with those growing coefficients.
+It has \eqref{data} through $3r_0/2$ and $|\varsigma|_\infty\le2(\epsilon_3+Z_*T^\gamma)$.
+The initial neutral and decaying coefficients through degree $N_1$ differ from those
+of $(P,0)$ on the full half-line by at most $2Z_*T^\gamma$.
+\end{lemma}
+\begin{proof}
+For $i\le N_1$, \eqref{laguerre} bounds the sum of the absolute polynomial and derivative
+by $2^{3N_1+30}(1+{\mathsf y})^{N_1}$. Both the integral and the supremum of $(1+{\mathsf y})^{m_2} e^{-{\mathsf y}}$
+on the half-line are at most $3m_2!$ for integral $m_2\ge0$ by the exponential series.
+In the upper tail insert ${\mathsf y}/S_0$; in the lower use ${\mathsf y}\le s_0\le1$.
+Since $0\le {\mathsf y}-q_1\le T$ and $|1-q_1/{\mathsf y}|\le T/{\mathsf y}$, smoothing and truncation cost at
+most $Z_*T^\gamma$ per initial matrix entry including the constant term: the polynomial
+factors with the weights cost at most $2^{3N_1+60}(1+{\mathsf y})^{N_1+12}$ before exponential
+integration, apart from $1/{\mathsf y}$ integrable against $d\mu_5$. The unperturbed growing
+matrix is the identity. Row errors cost at most $5Z_*T^\gamma<1/2$. Inversion gives
+the asserted bound, less than $1/1000$, and substitution gives the remaining projections.
+
+On $I$ the initial maximum error of $(w,a_1,v)$ from $(P,P'/(3{\mathsf y}),0)$ is at most
+$K_0^2(|\varsigma|_\infty+T)$. Indeed $|p_{\varsigma}^{(i)}({\mathsf y})|\le100(1+{\mathsf y})^{4-i}$ for
+$0\le i\le2$, $J/T^2=p_{\varsigma}'(q_1)/(2\sqrt{{\mathsf y}^2+T^2})$ and on $I$ we have $|J|<1/2$ and
+$T^2|p_{\varsigma}(q_1)|/{\mathsf y}^2\le100T^2(1+2R_0)^4(2/d)^2<1/10$. Thus $\theta>0$ and the
+denominator for $\mathsf{A}$ in \eqref{algebra} is at least one. Replacing $\theta$ by $1/2$
+and $1/\sqrt{{\mathsf y}^2+T^2}$ by $1/{\mathsf y}$ costs at most $200T^2(1+2R_0)^4(1+2/d)^3$.
+For $x\le dT$, $q_1\le d$, $|p_{\varsigma}'|<5$, $|p_{\varsigma}(q_1)-1|\le4|\varsigma|_\infty+5d<1/40$.
+Thus $|J|\le5T^3/(2\sqrt{x^2+T^4})$ and $|H\mathsf{A}|<5T^3$. At zero $\mathsf{F}>0$, ${\mathsf j}=1+O(x^2)$
+with smooth even coefficients, giving smoothness in Cartesian coordinates.
+For $R_0 T\le x\le2r_0$ the coefficients give $|p_{\varsigma}(q_1)|\le {\mathsf y}^4/10$,
+$|p_{\varsigma}'(q_1)|\le {\mathsf y}^3/4$. Consequently
+\begin{equation}\label{far}
+ |\mathsf{F}|\le x^4/10,\quad |J|\le x^2/8,\quad |Y|\le x^2/100,\quad |\mathsf{A}|\le x^2/4 .
+\end{equation}
+These three regions give $V,{\mathsf j}>0$ throughout the chart.
+
+Choose a fixed material latitude $0\le\rho'\le\pi$ initially equal to $x$ through
+$3r_0/2$. Between $3r_0/2$ and $2r_0$ interpolate the three coefficients of
+$(d\rho')^2,g_6,g_3$ convexly from the formula at $x=\rho'$ to $1,1,\sin^2\rho'$,
+then use this product to the other pole. Extend $1-10z_2^3+15z_2^4-6z_2^5$ constantly
+outside $[0,1]$, scale the transition to $[13r_0/8,15r_0/8]$ and convolve with a
+smooth probability density supported in $[-r_0/32,r_0/32]$. The first two cutoff
+derivatives are bounded by $10^5/r_0^2$.
+\end{proof}
+
+\subsection{The comparison regions}
+\begin{setting}\label{bounds}
+For the family constructed in the proof of Lemma~\ref{dataest}, with the
+fixed material latitude $\rho'$ and product interpolation there, take the unique maximal flow
+\cite[Theorems 4.2 and 14.1]{H}. Put $E=\{\rho'\ge r_1/2\}$ and
+$G_i=2(x^i-D_0u x^{i-1})$ for $i=2,4$. Consider an interval from zero before $T$
+on which the northern coordinate extends to the continuing level $x=r_0$,
+$|\Rm|\le Q_*$ on $E$, the growing coefficients stay in the cube and
+\begin{equation}\label{regions}
+\begin{array}{@{}ll@{}}
+ 0\le x\le du:& u^4/2\le \mathsf{F}\le2u^4,\quad |Y|\le M_1u^2,\\
+ & |H\mathsf{A}|\le Lu^3(1-BH/u),\\
+ {\mathsf y}\in I:& \max\{|w-P|,|a_1-P'/(3{\mathsf y})|,|v|\}\le1,\\
+ R_0u\le x\le r_0:& |\mathsf{F}|\le G_4,\quad |\mathsf{A}|,|Y|\le G_2 .
+\end{array}
+\end{equation}
+\end{setting}
+
+We first control the fixed exterior and the outer edge of the coordinate chart.
+\begin{lemma}\label{belt}
+The geometric bounds in Setting~\ref{bounds} hold strictly initially, with
+$|\Rm|<Q_*/8$ on $E$. Under its exterior curvature bound the level $x=r_0$ persists
+in the material belt $[3r_0/4,5r_0/4]$ with strict outer inequalities, and
+$r_1/4<x<3r_1/4$ on $\partial E$.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{dataest} and $D_0T/r_0<1/100$. Initially on $r_1/2\le\rho'\le2r_0$
+the northern formula has $H/\rho',{\mathsf j}\in[1/2,2]$ by \eqref{far}. Differentiating
+\eqref{data} gives $|\mathsf{F}_{xx}|\le10^3(\rho')^2$, $|Y_x|\le T$ using
+$|(q_1)_x|\le1/T$, $|(q_1)_{xx}|\le1/(Tx)$. Thus $|H_x|\le4$, $|H_{xx}|\le100/\rho'$,
+$|J_x|\le10^3\rho'$, $|\theta_x|\le20/\rho'$. By \eqref{algebra} the metric coefficients
+and reciprocals cost at most $K_0^{500}$, their first derivatives and the second angular
+coefficient derivatives at most $K_0^{2000}$, also after interpolation since
+$\sin\rho'\ge\rho'/2$ there. Changing by $\partial_s=g_{\rho'\rho'}^{-1/2}\partial_{\rho'}$
+bounds the five warped sectional curvatures by $K_0^{20000}$; beyond $2r_0$ use the product.
+
+On $E$ the factors of change of $a,b$ and of the radial line element lie
+in $[1-20Q_*T,1+20Q_*T]$ by integration of the flow. This gives the boundary assertion.
+On the belt the initial lengths $a,b,ds/d\rho'$ and reciprocals cost at most $K_0/2$.
+Use a forward material interval of length $\lambda'=Q_*^{-2}$, using the same estimates
+on the slightly larger belt. Its arclength lies between $\lambda'/(2K_0)$ and
+$2K_0\lambda'$. By radial sectional curvature $|a_{ss}|,|b_{ss}|\le K_0Q_*$, so
+replacing either derivative by a quotient costs $2K_0^2Q_*\lambda'$ at either time.
+Changing numerator costs $80K_0^2Q_*T/\lambda'$ after division; the denominator changes
+relatively by at most $40Q_*T$ and initial derivatives cost $K_0$. Thus the changes of
+$a_s,b_s$ cost $K_0^5(Q_*^{-1}+Q_*^3T)$. In $x,x_s,\mathsf{F},\mathsf{A},Y$ by \eqref{area},
+\eqref{slopes} the changes cost $K_0^{30}(Q_*^{-1}+Q_*^3T)<r_0^4/100$. Use
+\eqref{far} and the initial positive $x_s=a{\mathsf j}$ on the belt.
+\end{proof}
+
+The following comparisons exclude interior slope contacts without a derivative bound.
+\begin{lemma}\label{signed}
+In Setting~\ref{bounds} no first contact can occur in the interior of the inner region
+for $H\mathsf{A},Y$, including the pole, or in the interior of the outer region for $\mathsf{F},\mathsf{A},Y$.
+\end{lemma}
+\begin{proof}
+Inside, $u^2/\sqrt2\le H\le2du$, $0\le\theta\le1/2$, $|\mathsf{A}|\le2Lu$ and
+$2LT+M_1T^2<1/100$. At $|Y|=M_1u^2$ the terms after $-4Y$ in \eqref{reaction} are
+between zero and $14\mathsf{A}^2+10Y^2\le(7/5+1/10)M_1u^2$. Since $2H/u\le1$ both signed
+comparisons are strict. For $Z=H\mathsf{A}$, $\mathcal B=\mathscr B+2(H_s/H)\partial_s$,
+\[
+ \mathcal B H=-4-2U{\mathsf j}+8\theta U^2<-1,\qquad \mathcal B Z=\mathsf{A}\mathcal B H+U(2-\theta Z')Z'
+\]
+by $|{\mathsf j}-1|\le1/100$. Subtracting $(8\theta-4)\mathsf{A}+2Y$ leaves
+$-2\mathsf{A}(U{\mathsf j}-1)+8\theta \mathsf{A}(U^2-1)+2\mathsf{A}Z'-\theta U(Z')^2$ of modulus at most $30(\mathsf{A}^2+Y^2)$.
+The first linear term points inward. The outward reaction is at most
+$(2M_1+120L^2+30M_1/100)u^2$, strictly below
+$L(B-3)u^2\le\mathcal B(Lu^3-LBHu^2)$. At the pole the diffusion on smooth even
+functions tends to six times the second arclength derivative.
+
+Outside, $|\mathsf{F}|/x^2\le2r_0^2$, $|\mathsf{A}|,|Y|\le2x^2$, $|{\mathsf j}-1|\le4r_0^2$.
+In \eqref{height}, \eqref{slopedrift} diffusion costs $3x$, absolute drifts $25$ and
+both slope reactions after division by $H$ cost $100x$. Since
+$0\le G_i'\le2ix^{i-1}$, $0\le G_i''\le2i(i-1)x^{i-2}$, the spatial linear part
+costs $[6i(i-1)+50i]x^{i-1}$. At either height contact $|\mathsf{F}_x|\le8x^3$, so the last
+two terms of \eqref{height} cost $20x^3$. All outward sums are strictly below
+$(G_i)_t=2D_0x^{i-1}$.
+\end{proof}
+
+\subsection{Spatial derivatives}
+One derivative of each slope suffices for both the truncation errors and curvature.
+\begin{lemma}\label{gradient}
+In Setting~\ref{bounds}, on $0\le x\le r_0$ one has
+\begin{equation}\label{coarse}
+\begin{gathered}
+ 1/2\le H/H_0,{\mathsf j}\le2,\quad |\mathsf{F}|\le10^6(x+u)^4,\quad |\mathsf{F}_x|\le10^8(x+u)^3,\\
+ |\mathsf{A}|+|Y|\le10^6(x+u)^3/H_0,\qquad |Y|\le10^6(x+u)^2 .
+\end{gathered}
+\end{equation}
+Furthermore
+\begin{equation}\label{grad}
+ x(|\mathsf{A}_x|+|Y_x|)\le K_0^{20}(x+u)^3/H_0\qquad(0<x\le r_1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use \eqref{regions} with $M_1u^2H_0\le4M_1du^3$ inside and $2x^2H_0\le4x^3$
+outside. On $I$ use $|P^{(i)}|\le100(1+{\mathsf y})^{4-i}$ for $i=0,1,2$, ${\mathsf y}\ge d/2$ and
+$T^2(1+2R_0)^4(1+2/d)^2<1/1000$. Then \eqref{algebra} gives the height derivative.
+Initially \eqref{grad} holds with $10^9$ through $r_0$: $x|Y_x|\le|\varsigma_4|Tx$ and
+$J=T^3p_{\varsigma}'(q_1)/(2\sqrt{x^2+T^4})$ gives $|J|+x|J_x|\le200(x+T)^3/H_0$
+using $x|(q_1)_x|\le x/T$. Use $x|\theta_x|\le20\theta$, $|J|<1/2$, $0\le\theta\le2$,
+$|Y|<1/100$ in \eqref{algebra}.
+
+At $(X_3,t_3)$, $0<X_3\le r_1$, put $u_1=T-t_3$, $H_1=(X_3^2+u_1^4)^{1/2}$,
+$\mu_1=(X_3+u_1)^3/H_1$. Take $q_2=x/X_3\in[1/2,3/2]$ and
+$\rho''=(t-t_3)H_1/X_3^2\in[-1/16,0]$, truncated at time zero.
+Here $u_1\le u\le u_1+X_3$, $H_0\ge H_1/2$, $u^2\le4H_1$, $x+u\le3(X_3+u_1)$.
+Put $\mathbf S=(\mathsf{A},Y)/\mu_1$, $h_2=H/H_1$, $t_2=X_3/H_1$, $s_2=\mathbf S_1+\mathbf S_2$.
+By \eqref{reaction} and \eqref{slopedrift},
+$L'\mathbf S=E'$ with $L'=\partial_{\rho''}-\alpha'\partial_{q_2q_2}-\beta'\partial_{q_2}$,
+\begin{align*}
+ \alpha'&=h_2{\mathsf j}^2,\qquad \beta'=h_2(3{\mathsf j}^2+2)/q_2+(2-3{\mathsf j}U)q_2t_2^2/h_2,\\
+ E'&=\frac{t_2^2}{h_2}\big(U(2-\theta\mu_1s_2)s_2,
+ -4\mathbf S_2+\mu_1[4\mathbf S_1^2+(3+\theta(1-\mu_1\mathbf S_2))s_2^2]\big).
+\end{align*}
+Here $1/4\le h_2\le10$, $t_2\le1$, $|\mathbf S|\le10^8$, $|\mu_1\mathbf S|\le1/10$.
+The coefficients, $1/\alpha'$ and $|\mathbf S|$ cost at most $K_0$. Since
+$|(h_2)_{q_2}|=|t_2xU/(H{\mathsf j})|\le8$, $\theta=(q_2t_2)^2/(2h_2^2)$ gives
+$|\theta_{q_2}|<2^{12}$. Using ${\mathsf j}=1-\theta\mu_1s_2$ and $U=1+\mu_1\mathbf S_1$ gives
+\[
+ |\alpha'_{q_2}|+|\beta'_{q_2}|\le K_0(1+\mu_1|\mathbf S_{q_2}|),\qquad
+ |E'_{q_2}|\le K_0(1+|\mathbf S_{q_2}|).
+\]
+Indeed differentiation of the quadratic terms in $\mathbf S$ leaves a factor
+$\mu_1\mathbf S_i$ or $\mu_1s_2$.
+
+For $G'=|\mathbf S_{q_2}|^2$ differentiation gives
+\begin{align*}
+ L'G'&\le-\alpha'|\mathbf S_{q_2q_2}|^2+K_0^6(1+G'+\mu_1^2(G')^2),\\
+ L'|\mathbf S|^2&\le K_0^6-2\alpha'G'.
+\end{align*}
+The diffusion derivative costs $\alpha'|\mathbf S_{q_2q_2}|^2+2K_0^3(G'+\mu_1^2(G')^2)$;
+use $\mu_1(G')^{3/2}\le G'+\mu_1^2(G')^2$. For $D_\circ=K_0^3$,
+$J'=(D_\circ+|\mathbf S|^2)G'$ the cross term costs
+$D_\circ\alpha'|\mathbf S_{q_2q_2}|^2/2+32\alpha'|\mathbf S|^2(G')^2/D_\circ$.
+For $X_3\ge u_1$ we have $\mu_1\le8X_3^2$, otherwise $\mu_1\le8u_1$.
+Thus $\mu_1\le K_0^{-20}$, $2K_0^9\mu_1^2<\alpha'/2$ and
+$D_\circ+|\mathbf S|^2\le2K_0^3$, giving
+$L'J'\le K_0^{12}(1+J')-K_0^{-9}(J')^2$.
+Use $\chi_3=(1-4(q_2-1)^2)^4(1+16\rho'')$, omitting the time factor on truncated
+cylinders. Then $|(\chi_3)_{q_2}|^2\le10^3\chi_3$, $|L'\chi_3|\le K_0^2$.
+At a positive interior spatial maximum over the cylinder of $\chi_3 J'$ the gradient
+cross term costs $2000K_0J'$. Multiplication by $\chi_3$ gives
+$(\chi_3 J')^2\le K_0^{24}(1+\chi_3 J')$. At a truncated initial face use
+$|\mathbf S_{q_2}|\le K_0$ by the initial bound and cylinder comparisons. This proves
+\eqref{grad}.
+\end{proof}
+
+\section{The truncated projections}
+The moving endpoints allow the two neutral coefficients to be estimated by integration
+in time.
+\begin{lemma}\label{moments}
+In Setting~\ref{bounds}, simultaneously for $0\le i\le N_1$,
+\begin{equation}\label{rates}
+ |(c_i)_{\mathfrak{t}}-(4-i)c_i|\le Z_* e^{-\gamma\mathfrak{t}},\qquad
+ |(\widetilde c_i)_{\mathfrak{t}}-(1-i)\widetilde c_i|\le Z_* e^{-\gamma\mathfrak{t}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $[s_0,S_0]$ we have $x\le T^{1-\gamma}<r_1$. By \eqref{coarse} and \eqref{grad} of Lemma~\ref{gradient}, with
+$C=K_0^{30}$,
+\begin{equation}\label{window}
+\begin{gathered}
+ |w|\le C(1+{\mathsf y})^4,\quad |w_{\mathsf y}|\le C(1+{\mathsf y})^3,\quad |v|\le C(1+{\mathsf y})^2,\\
+ |a_1|+|v|+{\mathsf y}(|(a_1)_{\mathsf y}|+|v_{\mathsf y}|)\le C(1+{\mathsf y})^3/{\mathsf y} .
+\end{gathered}
+\end{equation}
+Set $D_2=h_1 f$, so $h_1^2={\mathsf y}^2+u^2w$, $U=1+u^2a_1$, ${\mathsf j}=1-\theta u^2(a_1+v)$.
+Equations \eqref{height}, \eqref{reaction} and \eqref{slopedrift} become
+\begin{equation}\label{moving}
+\begin{aligned}
+ w_{\mathfrak{t}}&=D_2w_{{\mathsf y}{\mathsf y}}+(B_w-{\mathsf y})w_{\mathsf y}+4w-u^2fw_{\mathsf y}^2/h_1+4(f-1)w/h_1,\\
+ v_{\mathfrak{t}}&=D_2v_{{\mathsf y}{\mathsf y}}+(B_v-{\mathsf y})v_{\mathsf y}+2v-4v/h_1\\
+ &\qquad +u^2(4a_1^2+(3+\theta(1-u^2v))(a_1+v)^2)/h_1,\\
+ B_w&=((4-3f){\mathsf y}^2+(f+2)u^2w)/({\mathsf y}h_1),\\
+ B_v&=h_1(3f+2)/{\mathsf y}+(2-3{\mathsf j}U){\mathsf y}/h_1 .
+\end{aligned}
+\end{equation}
+For $p_1=1+{\mathsf y}+1/{\mathsf y}\le3u^{-\gamma}$ we have $u^2|w|/{\mathsf y}^2\le K_0^{30}u^2p_1^6$,
+so $1/2<h_1/{\mathsf y}<2$. By $h_1-{\mathsf y}=u^2w/(h_1+{\mathsf y})$ and $(h_1)_{\mathsf y}=(2{\mathsf y}+u^2w_{\mathsf y})/(2h_1)$,
+\begin{align*}
+ |h_1-{\mathsf y}|&\le K_0^{30}u^2p_1^5,& |(h_1)_{\mathsf y}-1|&\le4K_0^{30}u^2p_1^6,\\
+ |\theta_{\mathsf y}|&\le10p_1,& |f-1|+|f_{\mathsf y}|&\le100K_0^{30}u^2p_1^6 .
+\end{align*}
+The second line follows by differentiating $\theta={\mathsf y}^2/(2h_1^2)$ and ${\mathsf j}$. Hence
+\[
+ |D_2-{\mathsf y}|+|(D_2-{\mathsf y})_{\mathsf y}|+|B_w-1|+|B_v-4|+|1/h_1-1/{\mathsf y}|\le K_0^{200}u^2p_1^{12} .
+\]
+Subtract \eqref{model} from \eqref{moving}. Except for $(D_2-{\mathsf y})w_{{\mathsf y}{\mathsf y}},(D_2-{\mathsf y})v_{{\mathsf y}{\mathsf y}}$,
+the differences cost $K_0^{300}u^2p_1^{22}$ by \eqref{window}. In those two terms
+integrate once by parts. The tests $L_i^{(0)}e^{-{\mathsf y}}, L_i^{(5)}{\mathsf y}^4e^{-{\mathsf y}}$ and their
+first derivatives cost $2^{3N_1+45}(N_1+6)!$ by the polynomial and supremum
+bounds in the proof of Lemma~\ref{dataest}. Including boundary
+terms the errors are at most
+\[
+ 2^{3N_1+55}(N_1+6)!K_0^{300}u^2(1+S_0)(3u^{-\gamma})^{22}\le Z_*u/4
+\]
+by $(N_1+12)!\le(N_1+12)^{N_1+12}$ and $K_0^{10000}<N_1$.
+
+For the linear parts use the divergence form after \eqref{laguerre}. At $s_0$ the
+boundary terms for $w$ cost $2^{4N_1+60}K_0^{30}s_0$ since $w,w_{\mathsf y}$ are bounded there.
+For $b_1=v/{\mathsf y}$ replace $s_0$ by $s_0^3$ by the factor $s_0^6$ and \eqref{window}.
+The lower endpoint speed is $\gamma s_0$. At $S_0$ the terms including endpoint motion
+cost at most $2^{3N_1+60}K_0^{30}(N_1+16)!/S_0$ by multiplying by $S_0$ and using
+the polynomial supremum bound. This gives \eqref{rates}.
+\end{proof}
+
+The weighted gradient bound controls the tail of the Laguerre expansion in $L^2$.
+\begin{lemma}\label{improve}
+In Setting~\ref{bounds} the maximum in the middle line of \eqref{regions} is strictly
+less than $1/1000$ on $I$, uniformly up to first contact.
+\end{lemma}
+\begin{proof}
+At each time extend $w,b_1$ constantly past both ends of $[s_0,S_0]$ to the half-line,
+writing $U_0=\bar w-P$, $U_5=\bar b_1$. Then for $\iota=0,5$ and $i\le N_1$,
+\[
+ |\langle U_\iota,L_i^{(\iota)}\rangle|/h_i^{(\iota)}\le\epsilon_3+110Z_* T^\gamma .
+\]
+Indeed use the cube for growing coefficients and Lemma~\ref{dataest} initially for the
+rest. Put $\mathfrak{t}_0=-\log T$. For negative rates the forward kernel in \eqref{rates}
+is bounded by $e^{\mathfrak s-\mathfrak{t}}$, of integral at most one on $[\mathfrak{t}_0,\mathfrak{t}]$.
+For $c_4,\widetilde c_1$ the change since $\mathfrak{t}_0$ is at most
+$Z_*\int_{\mathfrak{t}_0}^{\mathfrak{t}} e^{-\gamma\mathfrak s}\,d\mathfrak s\le100Z_*T^\gamma$. Constant extension costs
+at most $Z_*u^\gamma$: integrate the lower endpoint bounds $16K_0^{30},4K_0^{30}/s_0$
+against the respective measures, and above $S_0$ use $16K_0^{30}(1+{\mathsf y})^4$ and
+insert ${\mathsf y}/S_0$ as in the proof of Lemma~\ref{dataest}. Then subtract the full $P$.
+
+Also $\int {\mathsf y}|U_\iota'|^2d\mu_\iota\le K_0^{80}$ by \eqref{window}, the polynomial
+derivative and $|b_1'|\le2K_0^{30}(1+{\mathsf y})^3/{\mathsf y}^3$ inside the window. The extended functions
+have zero derivative outside before subtraction, and the integrals cost at most
+$4K_0^{60}\cdot3\cdot7!$. Integration by parts for these locally absolutely continuous
+functions gives
+\[
+ i\langle U_\iota,L_i^{(\iota)}\rangle=\int (L_i^{(\iota)})' U_\iota' {\mathsf y}\,d\mu_\iota
+\]
+since the endpoint terms vanish. The derivatives divided by $\sqrt{i h_i^{(\iota)}}$,
+$i\ge1$, are orthonormal for ${\mathsf y}\,d\mu_\iota$ by the same identity. Bessel gives a sum
+of squared projections beyond $N_1$ at most $K_0^{80}/(N_1+1)$. For lower degrees
+$h_i^{(\iota)}\le(N_1+5)^5$. Completeness and $(N_1+6)^3(1+110Z_*)\le Z_*^2$ give
+\begin{equation}\label{energy}
+ \max_{\iota=0,5}\|U_\iota\|_{L^2(d\mu_\iota)}\le
+ E_{N_1}:=Z_*^2(\epsilon_3+T^\gamma)+K_0^{40}/\sqrt{N_1} .
+\end{equation}
+On $[d/4,2R_0+2]$ both densities are at least $1/K_0$ by $e<4$, $d^{-1}<10^{11}$.
+Both $|U_\iota'|$ and $|w_{{\mathsf y}{\mathsf y}}-P''|$ are bounded by $K_0^{100}$: use \eqref{window}
+and differentiate $w_{\mathsf y}=2{\mathsf y}((1+\theta)a_1+\theta v)/{\mathsf j}$, with
+${\mathsf y},{\mathsf y}^{-1}\le4/d+2R_0+2$, $|\theta_{\mathsf y}|\le10p_1$ and $|{\mathsf j}_{\mathsf y}|\le100K_0^{30}u^2p_1^6$.
+Also $|{\mathsf j}-1|+|\theta-1/2|\le K_0^{40}T^2$ there. Average on $[{\mathsf y},{\mathsf y}+G_*^{-4}]$ and use
+Cauchy--Schwarz in \eqref{energy} to get, for $d/2\le {\mathsf y}\le2R_0+1$,
+\[
+ |U_\iota({\mathsf y})|\le B_{N_1}:=K_0G_*^2 E_{N_1}+K_0^{100}G_*^{-4},\qquad
+ |v({\mathsf y})|\le(2R_0+1)B_{N_1} .
+\]
+A forward quotient of length $G_*^{-1}$ gives $|w_{\mathsf y}-P'|\le2G_*B_{N_1}+K_0^{100}/G_*$
+on $I$. Substitution in $a_1=({\mathsf j}w_{\mathsf y}/(2{\mathsf y})-\theta v)/(1+\theta)$ with $1/{\mathsf y}\le2/d$ and
+$|P'|\le100(1+2R_0)^3$ bounds the middle error by
+\[
+ K_0^2\big((2G_*+2R_0+2)B_{N_1}+K_0^{100}/G_*+K_0^{50}T^2\big).
+\]
+Since $Z_*^2(\epsilon_3+T^\gamma)\le2/Z_*^2$, $\sqrt{N_1}=G_*^{12}$ and
+$2K_0^{100}<G_*$, we have $E_{N_1}<G_*^{-11}$, $B_{N_1}<G_*^{-3}$ and the displayed
+bound is less than $1/1000$.
+\end{proof}
+
+\section{The flow on the product of spheres}
+\subsection{First contact}
+Only a growing coefficient can reach its prescribed bound before $T$.
+\begin{lemma}\label{choice}
+For $\epsilon_3=Z_*^{-4}$ and $T=Z_*^{-1000}$ in Setting~\ref{numbers}, some initial
+parameter of Lemma~\ref{dataest} gives a flow satisfying Setting~\ref{bounds} throughout
+$[0,T)$. Moreover
+\begin{equation}\label{innerheight}
+ |\mathsf{F}/u^4-1|<1/40\qquad(0\le x\le du).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\noindent\textit{Step 1.} At ${\mathsf y}=d$, Lemma~\ref{improve} gives $h_1|a_1|<4$,
+$|v|\le1/1000$ and $|w-1|<1/1000+5d$ since $h_1/d\le1+2T^2/d^2$ and $\sup_{0\le {\mathsf y}\le d}|P'({\mathsf y})|<5$.
+On $x\le du$, \eqref{algebra} and \eqref{regions} give $|\mathsf{F}_x|\le8Lu^3+4M_1xu^2$.
+Integrating gives the bound $1/1000+(8L+5)d+2M_1d^2<1/40$ in \eqref{innerheight}.
+At ${\mathsf y}=R_0$ use $|P(R_0)|\le R_0^4/10$, $|P'(R_0)|\le R_0^3/4$ in Lemma~\ref{improve}
+for strict outer lateral inequalities. Lemma~\ref{belt} handles $r_0$. Thus all lateral
+contacts are excluded. Lemma~\ref{signed} excludes the remaining interior contacts in
+\eqref{regions}.
+
+\par\noindent\textit{Step 2.} For $0<x\le r_1$, differentiation in \eqref{algebra},
+${\mathsf j}=1-\theta Z'$, $x|\theta_x|\le20\theta$ and Lemma~\ref{gradient} give
+\begin{equation}\label{curvaturedata}
+\begin{aligned}
+ |f-1|+x|f_x|&\le K_0^{30}\theta(x+u)^3/H_0,\\
+ |\mathsf{F}_{xx}|+|\mathsf{F}_x|/x&\le K_0^{30}(x+u)^3/H_0 .
+\end{aligned}
+\end{equation}
+Use $|\mathsf{A}|+|Y|<1/10$ for the factor multiplying $x{\mathsf j}_x$. The bounds extend by limits.
+The radial and angular eigenvalues of $\Ric(h)$ are $-3f_x/(2x)$ and
+$-f_x/(2x)+2(1-f)/x^2$; those of $\nabla_h^2V$ are
+\begin{equation}\label{hess}
+ D_r=f(2+\mathsf{F}_{xx})+f_x(2x+\mathsf{F}_x)/2,\qquad D_o=f(2+\mathsf{F}_x/x).
+\end{equation}
+When $u$ is bounded below, $H$ stays positive and \eqref{ricB}, \eqref{curvaturedata},
+\eqref{hess} bound Ricci through $r_1$. The three orbit sectional curvatures
+\begin{equation}\label{orbit}
+ (2/5-a_s^2)/a^2,\qquad (1-b_s^2)/b^2,\qquad -a_sb_s/(ab)
+\end{equation}
+are bounded by $a_s=bU/(2a)$, $b_s={\mathsf j}-\theta U$. The two radial curvatures follow by
+tracing in the tangential Ricci directions. These five diagonalize the curvature operator
+in the product frame.
+
+On $\partial E$ we have $r_1/4<x<3r_1/4$, $u<x$, $1/2\le H/x\le2$ and
+$|\mathsf{A}|+|Y|+x(|\mathsf{A}_x|+|Y_x|)\le16K_0^{20}x^2$ by Lemmas~\ref{belt} and \ref{gradient}.
+Differentiating \eqref{algebra} as in \eqref{curvaturedata} with this bound gives
+$|f-1|+x|f_x|+|\mathsf{F}_{xx}|+|\mathsf{F}_x|/x\le K_0^{25}x^2$.
+Thus \eqref{hess} and \eqref{ricB} give
+$|\Ric(g)|\le K_0^{30}x$. In \eqref{orbit}, $a^2=H$, $b^2=x^2/H$,
+$|a_s|+|b_s|\le10$ give bounds $K_0/x$. Tracing yields $|\Rm|\le K_0^{40}/x<Q_*/8$.
+On the fixed exterior compare $|\Rm|^2$ with
+$(Q_*/4)^2(1-10^{10}Q_*t)^{-2}$. In a moving orthonormal frame
+\cite[Theorem~7.1]{H} gives $(\partial_t-\Delta)|\Rm|^2\le10^{10}|\Rm|^3$:
+each reaction component uses at most ten double contractions with coefficients at most
+four. Each contraction costs $|\Rm|^2$ by Cauchy--Schwarz, giving at most
+$80\cdot10^2|\Rm|^3$ for the norm reaction; the gradient term is nonpositive.
+The comparison is a strict supersolution, dominates initially and laterally and is below
+$Q_*^2/4$ by $T<Q_*^{-10}$. This excludes exterior contact.
+
+\par\noindent\textit{Step 3.} The exterior and northern chart cover the manifold.
+At a maximal endpoint before $T$ under these bounds the flow extends by
+\cite[Theorem~14.1]{H}. Also $x_s=a{\mathsf j}$ has a positive lower bound from the pole to the
+continuing level on each compact interval before $T$, persisting on the limiting branch
+by smoothness. Thus the chart persists. At the first boundary hit each active coordinate
+$\mathfrak c$ of $(c_0,c_1,c_2,c_3,\widetilde c_0)$ satisfies
+$\operatorname{sign}(\mathfrak c)\partial_{\mathfrak{t}}\mathfrak c\ge\epsilon_3/2$
+by \eqref{rates} of Lemma~\ref{moments} since the growing rates are at least one and
+$Z_*T^\gamma=Z_*^{-9}<\epsilon_3/2$.
+
+For the lower-mode degree argument compare \cite[Lemmas 3.10--3.12]{S}. Here the
+initial parameters are the coefficients themselves. If every parameter hit before $T$,
+the vector at first hit would retract the cube onto its boundary. Indeed the smooth flow
+depends continuously on the initial metric on compact intervals of existence by the local
+inverse in \cite[proof of Theorem~5.1]{H}. The chart lower bound and \eqref{algebra}
+give continuity of the truncated coefficients. For an interior parameter every compact
+interval strictly before the hit has strict room in all inequalities. At the hit the
+flow extends across it and an active coefficient crosses strictly outward. These two
+facts give lower and upper semicontinuity of the hit time, respectively. At a boundary
+parameter the latter argument gives hit times tending to zero, and the initial vector
+is the parameter. This contradicts the no-retraction theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem B]
+Take the flow of Lemma~\ref{choice}. On $x\le du$, \eqref{innerheight} gives
+$19/20\le H/H_0\le21/20$. The same bounds hold for $f$ since
+$|{\mathsf j}-1|\le(2LT+M_1T^2)/2<1/100$. On $x\le du/2$, \eqref{curvaturedata}, \eqref{hess}
+give
+\[
+ H|\Ric(h)|_h\le K_0^{40}u^3/H_0^2,\qquad
+ |D_r-2|+|D_o-2|\le K_0^{40}u^3/H_0
+\]
+by $\theta=x^2/(2H^2)$ and $|\mathsf{F}_x|/x\le K_0^{30}(1+d)^3u$. In a $g$-orthonormal
+frame \eqref{ricB} therefore gives $|\Ric(g)|\le C_*u^3/H_0^2$, $C_*=K_0^{60}$.
+For $du/2\le x\le r_1$, $x\le H_0\le2x$ and $(x+u)^3/H_0\le(1+2/d)^3x^2$
+give $|\Ric(g)|\le K_0^{60}x$ by the same formulas. On the remaining exterior
+$|R|\le10Q_*$.
+
+Put $Q=u^6 H_0^{-3}$, $v_0=x^2/H_0^2$. Differentiating in \eqref{drift},
+\[
+ -\frac{\mathcal D Q}Q=\frac{3H}{H_0^2}\big(2f+2+v_0(2H_0^2/H^2-5f)\big).
+\]
+With $f,H_0/H$ fixed at the point, the bracket is affine in $v_0\in[0,1]$,
+exceeds one at zero and is at least
+$2-3(21/20)+2(20/21)^2>1/2$ at one. At fixed $x$, $Q_t/Q\ge-6/u$.
+For $x\le du/2$, $u^2\le du/2$ implies $H_0\le du$, whence
+\[
+ (\partial_t-\mathcal D)Q\ge(57/40-6d)Q/H_0\ge u^6/H_0^4 .
+\]
+By $(\partial_t-\mathcal D)R=2|\Ric|^2$ \cite[Corollary~7.5]{H}, compare from above
+with $20Q_*/T+2C_*^2Q$. Initially $u^3/H_0^2\le1/T$, and lateral and exterior bounds
+are at most $10Q_*$. The comparison is smooth at the pole as a function of $x^2$ and
+$Q\le1$. The scalar minimum on the closed flow is nondecreasing. Hence $\sup|R|\le Q_*^2/T$.
+
+At the pole $a_s=0$, $H\le(21/20)u^2$ and every two-plane in the six-sphere has
+sectional curvature $2/(5H)$ by \eqref{orbit}. Thus $\max|\Rm|\ge(8/21)u^{-2}$,
+excluding extension through $T$. Put $\delta'=T^2$. The flow
+$\widehat g(t)=(\delta')^{-1}g(T-\delta'+\delta't)$ has maximal time one,
+$|R|\le TQ_*^2<1$ and $\max|\Rm|\ge8/(21\delta'(1-t)^2)\ge8/(21(1-t)^2)$.
+For $n>10$ take the product with a fixed flat $\TT^{n-10}$. Its Ricci tensor is
+$\Ric(\widehat g)\oplus0$ and the scalar and full curvature norm are pullbacks, so the
+running maxima and maximal time agree.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{BC}
+M.~Bramanti and M.~C. Cerutti, \emph{$W^{1,2}_p$ solvability for the Cauchy--Dirichlet
+problem for parabolic equations with VMO coefficients}, Comm. Partial Differential
+Equations \textbf{18} (1993), 1735--1763.
+\bibitem{BK}
+S.~Brendle and N.~Kapouleas, \emph{Gluing Eguchi--Hanson metrics and a question of Page},
+arXiv:1405.0056v3 (2016).
+\bibitem{BDGW}
+M.~Buzano, A.~S. Dancer, M.~Gallaugher and M.~Wang, \emph{A family of steady Ricci
+solitons and Ricci-flat metrics}, arXiv:1309.6140v2 (2013).
+\bibitem{H}
+R.~S. Hamilton, \emph{Three-manifolds with positive Ricci curvature},
+J. Differential Geom. \textbf{17} (1982), 255--306.
+\bibitem{L}
+G.~M. Lieberman, \emph{Second Order Parabolic Differential Equations}, World Scientific,
+River Edge, NJ, 1996.
+\bibitem{S}
+M.~Stolarski, \emph{Curvature blow-up in doubly-warped product metrics evolving by
+Ricci flow}, arXiv:1905.00087v1 (2019).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,988 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ad}{Ad}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{corollaryB}{Corollary B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{definition}
+\newtheorem{setting}[lemma]{Setting}
+\numberwithin{equation}{section}
+\pagestyle{plain}
+\setlist{nosep}
+\setlength{\emergencystretch}{2em}
+\title{Eguchi--Hanson singularities of the Ricci flow on closed four-manifolds}
+\author{}
+\date{}
+\allowdisplaybreaks[2]
+\begin{document}
+\maketitle
+\section{Theorems and conventions}
+
+For a Ricci flow $\partial_tg=-2\Ric$ on a closed manifold $M$, $0\le t<T<\infty$, put
+\begin{equation}\label{maxima}
+ P(t)=\max_M|\Rm|(\cdot,t),\qquad
+ K(t)=\max_{M\times[0,t]}|\Rm|,\qquad S(t)=\max_{M\times[0,t]}|R|.
+\end{equation}
+Here $R$ is scalar curvature and $dV$ denotes Riemannian volume. We use full
+tensor norms. In an orthonormal frame
+$R_{ijij}$ is sectional curvature; the curvature operator $\mathcal R$ has matrix
+$(R_{ijkl})_{i<j,\,k<l}$, so $|\Rm|^2=4\|\mathcal R\|^2$ in Hilbert--Schmidt norm.
+The curvature operator in \cite[Appendix~B, p.~203]{KL} is $2\mathcal R$.
+We call $T$ maximal if the smooth flow does not extend past $T$.
+Convergence of pointed flows is smooth on compact sets in space and time.
+We take Betti numbers over $\mathbb Q$.
+
+\begin{theoremA}
+There is a cohomogeneity-one $U(2)$-invariant Ricci flow on $S^2\times S^2$ with
+finite maximal time $T$ such that $(T-t)P(t)\to\infty$. For every $t_i\uparrow T$
+and every choice of $x_i$ attaining $P(t_i)$, the flows
+\[
+ \big(M,P(t_i)g(t_i+\tau/P(t_i)),x_i\big)
+\]
+subconverge smoothly to stationary Eguchi--Hanson for $-\infty<\tau<\infty$,
+based on its bolt \textup{(the zero section)} with curvature norm one. Moreover,
+\[
+ \lim_{t\uparrow T}\frac{\max_M(|R|+|E|)(\cdot,t)}{P(t)}=0,
+ \qquad E=\Ric-\tfrac14 Rg.
+\]
+The initial metric is \eqref{family} at the parameter $\lambda_*$ of Lemma~\ref{choice}.
+\end{theoremA}
+
+\begin{corollaryB}
+There is a closed orientable four-manifold $M_0$, the quotient of $S^2\times S^2$
+by a free involution, with $b_2(M_0)=0$, $\pi_1(M_0)=\mathbb Z_2$ and
+$H_2(M_0;\mathbb F_2)\ne0$, carrying a Ricci flow with finite maximal time $T$ such that
+$K(t)/(1+S(t))\to\infty$ as $t\uparrow T$.
+\end{corollaryB}
+
+For times $t_i$ with $Q_i=K(t_i)>0$, choose
+$(x_i,\sigma_i)$ attaining $Q_i$, $\sigma_i\le t_i$. The \emph{running-maximum dilations} are
+\begin{equation}\label{running}
+ (M,Q_i g(\sigma_i+\tau/Q_i),x_i),\qquad -Q_i\sigma_i\le\tau\le0.
+\end{equation}
+On an asymptotically locally Euclidean (ALE) manifold a \emph{radial truncation}
+cuts off the end outside a coordinate sphere.
+
+\begin{theoremC}
+\textup{(i)} Let $g(t)$ be a Ricci flow on a closed connected oriented four-manifold
+$M$ for $0\le t<T<\infty$. Suppose $b_2(M)=0$ and $K(t_i)/(1+S(t_i))\to\infty$.
+A subsequence of the running-maximum dilations converges smoothly to a stationary
+nonflat Ricci-flat ALE four-manifold $X$. Each large compact radial truncation $D$
+embeds in $M$ and has the rational homology of a point. If $S^3/\Gamma$ is the link
+at infinity, then
+\[
+ \int_X |\Rm|^2\,dV=32\pi^2\left(1-\frac1{|\Gamma|}\right)\ge24\pi^2.
+\]
+\textup{(ii)} Let $M$ be a closed connected oriented four-manifold with
+$H_2(M;\mathbb F)=0$ for every field $\mathbb F$. For every smooth Ricci flow
+$g(t)$ on $M$, $0\le t<T<\infty$, there is a constant $C=C(g(0),T)$ with
+$K(t)\le C(1+S(t))$ for all $t<T$.
+\end{theoremC}
+
+\begin{theoremD}
+Let $M$ be a closed four-manifold with a smooth free circle action. Let $g(t)$
+be a Ricci flow of invariant metrics on $M$ for $0\le t<T<\infty$. There is a
+constant $C=C(g(0),T)$ such that
+\[
+ K(t)\le C(1+S(t))\qquad(0\le t<T).
+\]
+A uniform upper bound for $R$ implies smooth extension past $T$.
+\end{theoremD}
+
+Positive constants $c,C$ may change from line to line and depend only on the
+fixed initial data and indicated geometric bounds, not on the variables tending to a limit.
+
+\section{The double and its radii}
+
+Double the unit disk bundle of $\mathcal O(-2)\to\mathbb{CP}^1$ by the identity.
+The double $M$ is the sphere bundle of $\mathbb R\oplus\mathcal O(-2)_{\mathbb R}$.
+Its clutching loop rotates a two-plane twice, hence is null-homotopic in $SO(3)$.
+Thus $M\cong S^2\times S^2$. The action of $U(2)$ on the square of the tautological
+bundle has kernel $\{\pm\mathrm{Id}\}$ and effective group $SO(3)\times S^1$ via $(\Ad,\det)$.
+The principal orbits are $S^3/\mathbb Z_2$. Reflection interchanges the two zero
+sections, the \emph{bolts}, and fixes the common boundary, the \emph{middle orbit}.
+
+Use the Hopf projection $\pi_H$ and the form $\omega$ dual to the unit Hopf field
+in the round metric. Its fiber integral is $2\pi$ on $S^3$ and $\pi$ on
+$S^3/\mathbb Z_2$. The Fubini--Study metric $g_F$ given by the angular expression
+in \cite[\S2.2, (2.1)]{A} has curvature four, as in \cite[\S2.3]{A}.
+On each half write
+\begin{equation}\label{metric}
+ g=ds^2+a^2\omega^2+b^2\pi_H^*g_F,\qquad ds=n\,d\xi,\quad 0\le s\le\ell.
+\end{equation}
+Here $a,b>0$ on principal orbits. The \emph{inward} direction is from the bolt
+to the middle; $s$ is arclength, $\ell$ the half length, $\xi\in[0,1]$ the fixed
+fiber norm in the unit disk bundle and $n$ the arclength density. An orbit label
+also specifies the half, with the two labels at $\xi=1$ identified.
+Time derivatives fix labels. On the full interval
+continue $s$ from the chosen bolt through the middle to $2\ell$. At either bolt
+in inward orientation $a$ is odd, $a_s=2$, and $b$ is positive and even.
+Both radii are even at the middle. In the fixed fiber norm we take
+$n>0$ smooth and even at $\xi=0,1$, with the same profiles on both
+halves. These conditions give smooth metrics.
+Reflection and complex conjugation on the bundle
+are isometries. All these symmetries persist on the maximal flow by
+\cite[Theorem~14.1]{H}. At a real radial representative conjugation reverses
+the Hopf direction, so no radial-Hopf cross term occurs.
+
+\begin{setting}\label{initial}
+Take $D_0=16$, $L_0=1/8$, $L_1=2\pi D_0^2$. For $0\le\lambda\le1$ put
+$L=L_0+(L_1-L_0)\lambda$, $j_0=0$; for $1\le\lambda\le2$ put $L=L_1$, $j_0=\lambda-1$.
+Start the maximal flow at $s=L\xi$,
+\begin{equation}\label{family}
+ a=\tfrac12\tanh\!\left(\frac{8L}{\pi}\sin\frac{\pi\xi}{2}\right),\qquad
+ b^2=D_0^2-j_0(D_0^2-1)\sin^2\frac{\pi\xi}{2}.
+\end{equation}
+The parities hold and the family is continuous in the smooth topology.
+\end{setting}
+
+For metrics \eqref{metric} put, with $o$ a fixed bolt point,
+\begin{equation}\label{radii}
+\begin{gathered}
+ B=b^2,\quad d=b(o,t),\quad m=\min_M b,\quad A=\int_0^\ell a\,ds,\\
+ q=a/b,\quad v=q^2,\quad e=1-v,\quad p=a_s,\quad z=b_s,\quad Z=qz,\quad u=p-Z,\\
+ h=z/q,\qquad U=bb_{ss},\qquad C_0=128+\max_M|U(\cdot,0)|,\qquad J=2C_0+20.
+\end{gathered}
+\end{equation}
+With $\hat\xi$ the Hopf radial coordinate of \cite[\S\S2.1--2.2]{A},
+$\xi=\hat\xi^2$ and $n\,d\xi$ is Appleton's $u\,d\hat\xi$ on principal
+orbits. Our $q$ is Appleton's $Q$; here $u=bq_s$ and
+$h-1=(z-q)/q$ is the quotient in \cite[\S4 and (10.10)]{A}. The quotient $h$ extends evenly
+with inward value $U/2$ at the bolt. The \emph{bolt radius} is $d$, measured
+relative to $g_F$.
+In the adapted orthonormal frame at principal points, $e_0=\partial_s$,
+$e_1$ is the positive Hopf direction and the horizontal pair satisfies
+$d\omega(e_2,e_3)=2/B$.
+
+The slope bounds allow a minimum of the horizontal radius $b$ away from the bolts.
+\begin{lemma}\label{bounds}
+Every flow of Setting~\ref{initial} satisfies
+\begin{equation}\label{signed}
+ q\le1,\quad |z|\le q,\quad |p|\le2,\quad |u|\le2e,\quad |U|\le C_0+1,\quad |B_t|\le J.
+\end{equation}
+In the adapted frame every independent curvature entry except the radial-Hopf
+sectional curvature is bounded in absolute value by $(C_0+1)/B$. Moreover,
+\begin{equation}\label{area}
+\begin{aligned}
+ (\partial_t-\Delta)B&=-8+4v-4z^2, & (d^2)'&=8(h(o,t)-1),\\
+ A'&=-4-2\int_0^\ell\frac aB(v-z^2)\,ds, & 4(T-t)&\le A(t)\le\ell(t)^2.
+\end{aligned}
+\end{equation}
+In particular $T<\infty$. At either bolt, with $h$ taken inward, the normal and
+tangential Ricci eigenvalues $r_1,r_2$ satisfy
+\begin{equation}\label{ricci}
+ r_1\ge2r_2,\qquad r_2=4(1-h)/d^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Initially, on each inward half, $b\ge1$, $q\le1/2$, $z\le0$ and $p=2(1-4a^2)\cos(\pi\xi/2)\ge0$.
+If $j_0>0$, then $|B_s|\le\frac12\sin(\pi\xi/2)\le2a$ by concavity of $\tanh$
+and $\tanh(8L_1/\pi)\ge1/2$. Thus $|z|\le q$, $u\ge0$ and
+$2e-u\ge8a^2-3v\ge0$.
+
+Put $\mathcal L=\partial_{ss}+(2z/b-p/a)\partial_s$. In the notation of
+\eqref{radii}, the local equations of \cite[(5.1), (5.3)--(5.5), (5.8)--(5.10)]{A} give
+\begin{equation}\label{system}
+\begin{aligned}
+ q_t&=q_{ss}+3(z/b)q_s+4qe/B,\\
+ B(\partial_t-\mathcal L)\binom{p}{Z}&=\mathcal A\binom{p}{Z},\qquad
+ \mathcal A=\begin{pmatrix}-2z^2-6v&8v\\4v&8-10v-2z^2\end{pmatrix}.
+\end{aligned}
+\end{equation}
+Use the comparisons in \cite[proofs of Lemmas~5.2, 5.5 and 5.9]{A} in both
+orientations. On the whole interval the bolt values give $q<1$ at positive times,
+and $q(z-q)$ solves a homogeneous equation with diffusion $\mathcal L$, bounded
+potential on compact smooth time intervals and zero end values. This gives $|z|\le q$.
+Since $|Z|\le v\le1$, the first row points inward at $p=\pm2$; the half-interval
+values are two and zero. For Appleton's $T_2$, here $F=2e-u$, one has
+\[
+ B(\partial_t-\mathcal L)F=-2\big((z-2q)^2+v\big)F+4e(z-q)^2.
+\]
+Reversal changes the signs of $u,z$. The two deficits have values zero and four
+at the bolt and $2e$ at the middle. At singular drift endpoints use a strict
+barrier perturbation $\pm\varepsilon\exp(Ct)$, with $C$ larger than the potential
+bound on the interval, and let $\varepsilon\downarrow0$.
+
+Use the comparison of \cite[proof of Lemma~7.8, pp.~47--50]{A} with signed slopes.
+Write $\alpha=p/a$, $\beta=z/b$, $\gamma=a/B$, $N_0=2\alpha^2+4\gamma^2+4\beta^2$,
+$H_\pm=U\mp p^2-z^2\pm C_0$. The evolution there is
+\[
+ (\partial_t-\partial_{ss}-(\alpha-2\beta)\partial_s)H_\pm
+ =-N_0H_\pm\pm C_0N_0\pm2a_{ss}^2+F_\pm a_{ss}+G_\pm .
+\]
+The linear coefficients satisfy $|F_\pm|\le18|\alpha|+4\gamma$. For the constant terms use
+\[
+\begin{aligned}
+ |G_\pm|&\le 2\alpha^2|ph|+(32v+16v^2)|\alpha\beta|
+ +(4v+8v^2+2p^2)\alpha^2+(32v+16)\beta^2,\\
+ |G_\pm|+F_\pm^2/8&\le129\alpha^2+72\beta^2+4\gamma^2\le C_0N_0 .
+\end{aligned}
+\]
+Completing the square preserves $H_-\le0\le H_+$: these signs hold initially,
+$|U|\le2$ at the bolt by $|z|\le q$, and the middle is interior by reflection.
+Thus $-C_0\le U\le C_0+1$.
+
+In this frame \cite[\S\S2.3--2.4]{A} gives
+\begin{equation}\label{curvature}
+\begin{gathered}
+ R_{0101}=-a_{ss}/a,\quad BR_{0202}=BR_{0303}=-U,\\
+ BR_{1212}=BR_{1313}=v-ph,\qquad BR_{2323}=4-3v-z^2,\\
+ B(R_{0123},R_{0231},R_{0312})=(-2u,u,u).
+\end{gathered}
+\end{equation}
+These give the asserted bounds. The equations
+\[
+ \frac{n_t}n=\frac{a_{ss}}a+2\frac{b_{ss}}b,\quad
+ a_t=a_{ss}+2pz/b-2a^3/b^4,\quad
+ b_t=b_{ss}+pz/a+z^2/b-4/b+2a^2/b^3
+\]
+give $B_t=2U+2ph+2z^2-8+4v$ and the radius identities in \eqref{area}
+as in \cite[proofs of Lemmas~7.10--7.11]{A}. Integrate
+$(an)_t/n=(2p+2az/b)_s+2(a/B)(z^2-v)$ for $A'$. Positivity gives
+$4(T-t)\le A(t)$, and $a\le2s$ gives the upper bound.
+
+At a bolt write $a=2s+a_3s^3+O(s^5)$. The quadratic coefficient of $2e-u$ is
+$-3a_3-(8-4h)/d^2\ge0$. The normal, tangential and normal-horizontal sectional
+curvatures are $-3a_3,4/d^2,-2h/d^2$, respectively. Tracing gives \eqref{ricci}.
+\end{proof}
+
+Persistence of a zero of the heat evolution of signed distance
+bounds the remaining time.
+\begin{lemma}\label{heat}
+In Setting~\ref{initial} let $b=y$ on a principal orbit at time $t_0<T$ and set
+$c_*=(3+2\sqrt2)/2$. Suppose two fixed labels on opposite sides have $B>2y^2$
+for $0\le t-t_0\le c_*y^2$ as long as the flow exists. Then $T-t_0\le c_*y^2$.
+The same holds if $d(t_0)^2>16c_*y^2$; in this case
+$d(T-)^2\ge d(t_0)^2-16c_*y^2$ and $m(t)^2\le2y^2$ for $t_0\le t<T$.
+\end{lemma}
+\begin{proof}
+Let $\varphi$ be signed arclength on the full interval at $t_0$, zero on the
+given orbit, and $\mathcal H_\tau$ forward heat evolution for time $\tau$.
+By Lemma~\ref{bounds}, $b(\cdot,t_0)\le y+|\varphi|$.
+Bochner preserves the unit Lipschitz bound of $\varphi$, whence
+$\mathcal H_\tau(\varphi^2)\le(\mathcal H_\tau\varphi)^2+2\tau$ by the equation for
+the square. Approximate uniformly by functions constant near the bolts with
+arclength derivatives in $[0,1]$. At any zero
+of $\mathcal H_\tau\varphi$ we have by \eqref{area} and Cauchy--Schwarz
+\[
+ B\le\mathcal H_\tau((y+|\varphi|)^2)-4\tau
+ \le\Phi(\tau):=y^2+2y\sqrt{2\tau}-2\tau\le2y^2,\qquad \Phi(c_*y^2)=0.
+\]
+Thus the two labels retain opposite signs and a zero persists, excluding smooth
+existence through $t_0+c_*y^2$. In the second case the bolts suffice:
+$d(t_0+\tau)^2\ge d(t_0)^2-16\tau>\Phi(\tau)$ since $\Phi(\tau)+16\tau$ is increasing
+up to $c_*y^2$. The same bounds give the remaining assertions.
+\end{proof}
+
+\section{Choice of the initial metric}
+
+Concentration in the radial-Hopf plane bounds the length of a normal segment.
+\begin{lemma}\label{length}
+If $B|\Rm|$ is unbounded on a flow of Setting~\ref{initial}, there are
+$(x_i,t_i)$ with $t_i\uparrow T$, $b_i=b(x_i,t_i)$, $\hat P_i=|\Rm|(x_i,t_i)\to\infty$,
+$b_i^2\hat P_i\to\infty$ and $\ell(t_i)\sqrt{\hat P_i}$ bounded.
+\end{lemma}
+\begin{proof}
+Let $t_i$ be the first times when $\max_M B|\Rm|$ reaches increasing levels
+$\Lambda_i\to\infty$, attained at $x_i$. Then $t_i\uparrow T$ and
+$\hat P_i=\Lambda_i/b_i^2\to\infty$ since \eqref{area} bounds $\max_M B$. Use the cylinders of
+\cite[proof of Theorem~7.5, (7.9)--(7.10)]{A}, now on the double. On the terminal
+ball of radius $b_i/2$ we have $b\ge b_i/2$; on the same labels for the preceding
+$\min(t_i/2,b_i^2/(8J))$ units of time, $B\ge b_i^2/8$. In the dilation by $\hat P_i$
+curvature is bounded by eight and both radius and past time extent tend to infinity.
+
+Call a ball of radius $r$ curvature-controlled if $|\Rm|\le r^{-2}$
+on it at that time. By \cite[\S4.1, Theorem, and \S4.2]{P} such balls
+of sufficiently small original radius have volume at least
+$\kappa r^4$ for some uniform $\kappa>0$. At rescaled time $-1$
+every fixed ball about the center lies in the controlled domain for large $i$,
+by metric equivalence up to its boundary. On a fixed small such ball
+the sectional bounds give a conjugate radius bound and, with the volume ratio,
+a lower bound for geodesic loop lengths at the center \cite[Theorem~4.3, (4.22)]{CGT}.
+This bounds the base injectivity radius below. Apply \cite[Theorem~1.2]{T} with
+reference time $-1$ on successively longer open backward slabs ending at zero.
+The uniform curvature bound gives completeness at all times from completeness
+at $-1$. Interior estimates on short slabs \cite[Theorem~12.13]{A} give convergence
+through zero. Diagonalizing gives a complete bounded-curvature
+ancient limit, $\kappa$-noncollapsed at all scales by first decreasing the test
+radius and passing to the limit on a larger ball.
+
+By \eqref{signed} and \eqref{curvature} all entries except $R_{0101}$ are
+$O(\Lambda_i^{-1})$ there. Thus $\mathcal R$ has rank at most one with simple
+bivector image wherever nonzero. The initial scalar lower bound scales to zero,
+so $\mathcal R\ge0$. A scalar zero forces an earlier flat slice by the strong
+principle and then flatness by \cite[Theorem~1.1]{CZ} or \cite[Theorem~14.1]{H},
+contrary to unit terminal curvature at the center.
+
+Since the rank is one, the image is parallel in space and constant in evolving orthonormal frames
+\cite[Theorem~A.7]{KL}. Its two-plane and the orthogonal complement are parallel;
+the Ricci endomorphism preserves them, so the splitting is fixed in time.
+The universal cover splits as a positively curved ancient surface times a stationary
+Euclidean plane. A curvature-controlled surface ball times a Euclidean disk of the
+same radius contains the product ball, which projects onto the corresponding
+ball downstairs by lifting minimizing paths. Thus the downstairs ball has the
+same curvature bound. Its volume is at least $\kappa r^4$ for radius $r$,
+so the surface ball has area at least $(\kappa/\pi)r^2$.
+The complete oriented bounded-curvature surface is a shrinking round sphere
+\cite[Definition~38.1 and Corollary~40.1]{KL}.
+
+If $\ell(t_i)\sqrt{\hat P_i}$ tends to infinity on a subsequence, take the normal segments
+to the farther bolt. Projection to the orbit interval proves minimality. Limiting
+initial unit vectors give a minimizing ray at time zero. Its tangent at the center
+lies in the curved plane, since the radial-Hopf plane carries all the limiting
+curvature there (at a bolt use the normal plane). Its lift is minimizing in the
+round sphere factor, a contradiction.
+\end{proof}
+
+Two strict conditions on smooth slices determine the boundary parameter.
+\begin{lemma}\label{choice}
+In Setting~\ref{initial} write $T=T(\lambda)$ for the maximal time.
+Let $\lambda_*$ be the right endpoint of the component containing zero
+of $\{\lambda\in[0,2]:m(T-)>0\}$. This endpoint exists, $d(T-)=0$ there, and
+on its flow
+\begin{equation}\label{weighted}
+ d^2\le16c_*m^2,\qquad \Lambda:=\sup_{M\times[0,T)}B|\Rm|<\infty,\qquad
+ 4\le d^2P\le16c_*\Lambda .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The limits $d_*:=d(T-)$ and $m_*:=m(T-)$ exist since $d^2$ is nonincreasing
+and $m^2$ is $J$-Lipschitz.
+If $m_*>0$, curvature becomes unbounded by \cite[Theorem~14.1]{H} and
+Lemma~\ref{length} gives $\ell(t_i)\to0$. Thus $A(t_i)\to0$ and $d_*=m_*$ by
+reflection and $|z|\le1$. In particular $m_*>0$ is equivalent to $m^2>JA/4$
+on some smooth slice, the reverse implication following from $4(T-t)\le A$.
+
+Likewise $m_*=0<d_*$ is equivalent to $d^2>(16c_*+2)m^2$ on some smooth slice.
+Indeed the strict inequality places the minimum on a principal orbit, and
+Lemma~\ref{heat} gives $d_*^2>2m(t)^2\ge m_*^2$, excluding $m_*>0$.
+The converse follows by taking limits. Both conditions are open by continuous
+dependence \cite[Theorem~A]{BGI} with reference time slightly later than the
+chosen slice, and continuity of $J$ in \eqref{family}.
+
+Initially at $\lambda=0$, $m^2=D_0^2$, $J=276$, $A\le L_0^2$; at $\lambda=2$,
+$d^2=D_0^2$, $m^2=1$. Thus the disjoint open sets contain the respective endpoints.
+The specified $\lambda_*$ belongs to neither and $m_*=d_*=0$.
+
+Lemma~\ref{heat} now gives $d^2\le16c_*m^2$. By \eqref{area},
+\begin{equation}\label{scale}
+ d^2\le16(T-t)\le4A\le4\ell^2,\qquad b\le d+\ell\le3\ell .
+\end{equation}
+If $\Lambda=\infty$, Lemma~\ref{length} gives bounded $\ell(t_i)\sqrt{\hat P_i}$,
+whereas $3\ell(t_i)\sqrt{\hat P_i}\ge b_i\sqrt{\hat P_i}\to\infty$. The tangential sectional
+curvature $4/d^2$ at the bolt and the radius comparison finish \eqref{weighted}.
+\end{proof}
+
+\section{Dilation at a bolt}
+
+\begin{setting}\label{bolt}
+For the flow of Lemma~\ref{choice} and $t_i\uparrow T$, set $d_i=d(t_i)$.
+The \emph{bolt dilations} are
+\begin{equation}\label{dilation}
+ (M,d_i^{-2}g(t_i+d_i^2\tau),o).
+\end{equation}
+A \emph{one-bolt metric} means a metric \eqref{metric} on $\mathcal O(-2)$ with
+$0\le s<\infty$, and $a,b>0$ for $s>0$.
+\end{setting}
+
+We need convergence in fixed radial charts, also at principal orbits away from the base point.
+\begin{lemma}\label{charts}
+In Setting~\ref{bolt}, after extraction, $\ell(t_i)/d_i\to\ell_\infty\in[1/2,\infty]$.
+The dilations \eqref{dilation} converge for $\tau\le0$ to a complete ancient
+reflected double for $\ell_\infty<\infty$ and to a complete ancient one-bolt flow otherwise,
+with the same action on every slice. The inequalities in \eqref{signed}, \eqref{ricci},
+\eqref{weighted} hold with the original constants, $B|\Rm|\le\Lambda$, and
+infima and suprema in place of extrema. The limit has curvature bounded by
+$16c_*\Lambda$, noncollapsing at all scales and positive global injectivity radius on each slice.
+
+At principal points $(x_i,t_i)$ with $b_i=b(x_i,t_i)\to0$, consider
+$b_i^{-2}g(t_i+b_i^2\tau)$. In terminal rescaled arclength take a fixed
+compact interval about the center, uniformly separated from the bolts,
+on which $b/b_i$ is bounded above and away from zero. After extraction
+there is smooth convergence on a short backward rectangle over this interval.
+The same holds on the ancient limit at arbitrary terminal times, without
+the condition $b_i\to0$.
+\end{lemma}
+\begin{proof}
+Use \eqref{scale}, monotonicity of $d$, \eqref{weighted} and the compactness
+estimates in the proof of Lemma~\ref{length}. The past lifetimes tend to infinity.
+In terminal arclength
+the warps and slopes are bounded on bounded intervals. Choose the adapted frame parallel along each normal geodesic as in
+\cite[\S2.3]{A}. The radial equations in \eqref{curvature} and the
+curvature derivative bounds then control every radial derivative.
+The limiting $b$ is positive by \eqref{weighted}. A zero of $a$ away from the
+bolt, including at a finite middle by reflection, has zero derivative. Then
+$|a_{ss}|\le16c_*\Lambda a$ implies $a\equiv0$, contrary to $p(o)=2$.
+
+Identify finite half intervals linearly, and in the infinite case use increasing
+disk subbundles. At the bolt the normal disk coordinates $(r\cos\vartheta,r\sin\vartheta)$,
+$r=s$ on the terminal slice, involve the even quotients
+$((a/2)^2-r^2)/r^4$ and $(a/2)^2/r^2$ and a smooth base connection.
+Taylor's integral formula gives smooth convergence, also after linear changes of
+radial scale tending to one. Similarly $h$ converges by smooth division of odd functions.
+
+Keep these maps fixed on each finite backward slab. The Ricci bound gives metric
+equivalence. Integrating the connection variation, a contraction of $g^{-1}$
+with $\nabla\Ric$, bounds first the Christoffel symbols and then their
+derivatives: at order $j$ conversion to covariant derivatives uses connection
+derivatives only through order $j-1$. Metric compatibility and the equation give
+smooth convergence through zero. Radial projection and metric equivalence keep
+bounded pointed balls in bounded radial subbundles in the one-bolt case. This gives
+completeness and passage of the estimates and noncollapsing as in Lemma~\ref{length}.
+Use \cite[Theorem~4.7(i)]{CGT} at fixed small scale for the injectivity bound.
+
+In the local assertion let $\tilde\xi$ be signed terminal rescaled
+arclength from the center, continued across the middle and held fixed in time.
+We have $b=1$ at the rescaled center. The Lipschitz bound permits
+a short interval, or a small enlargement of the given interval. The time bound
+for $B$ keeps the two radius bounds on the same labels for a short backward slab,
+so \eqref{weighted} controls curvature. Metric equivalence gives initial-slice balls
+inside the enlargement for interior estimates on a shorter slab. A limiting zero
+of $a$ on a bilateral interval implies $a\equiv0$ there. A small ball would have
+volume tending to zero, bounded above by $\int\pi^2ab^2\,ds$ over that interval,
+contrary to noncollapsing. The same radial equations and fixed maps apply, crossing
+the middle by reflection. The available rescaled past tends to infinity on the
+original flow and is infinite on the ancient limit.
+\end{proof}
+
+The bolt Ricci inequality excludes both possible shrinking solitons.
+\begin{lemma}\label{shrink}
+No complete bounded-curvature one-bolt metric or compact reflected double of the form
+\eqref{metric} satisfying $r_1\ge2r_2$ at a bolt is a gradient shrinking soliton.
+For the flow of Lemma~\ref{choice},
+\begin{equation}\label{rates}
+ \ell(t)/d(t)\longrightarrow\infty,\qquad
+ \limsup_{t\uparrow T}(T-t)/d(t)^2=\infty .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose $\Ric+\nabla^2f=\rho g$, $\rho>0$. Average $f$ over the compact symmetries,
+including reflection on the double. The radial potential has zero gradient and zero
+tangential Hessian at the bolt, so $r_2=\rho$. On the full interval, measured from
+this bolt, $w=f_s$ satisfies $w(0)=0$, $w_s(0)=\rho-r_1\le-\rho$. Put
+\[
+ H=p/a+2z/b,\qquad J_1=(p/a)^2+2(z/b)^2,\qquad
+ \varpi=ab^2\exp(-f),\qquad \zeta=(\log\varpi)_s=H-w.
+\]
+The radial equation gives $\zeta_s=-\rho-J_1$. Differentiating
+$R+\Delta f=4\rho$ and $R+|\nabla f|^2-2\rho f=\text{constant}$ gives
+\begin{equation}\label{ode}
+ (\varpi w_s)_s+(\rho-J_1)\varpi w=0.
+\end{equation}
+On the half-line bounded curvature gives $a_{ss}\le C^2a$ and $b_{ss}\le C^2b$.
+Variation of constants toward $s\pm1$
+bounds both logarithmic derivatives by $C\coth C$ in absolute value for $s>1$.
+Thus $H,J_1$ are bounded there, $w=H-\zeta$ is eventually positive and $\varpi$
+has a Gaussian upper bound. Also $w_s=\rho-\Ric_{ss}$ is bounded and $w,\zeta$
+grow at most linearly. On the double $w$ changes sign under reflection.
+At either bolt $w$ vanishes at least linearly and $\varpi$ vanishes linearly.
+
+Choose $\alpha_0>0$ so $w_0=\alpha_0 w_+-w_-$ has zero $\varpi\,ds$ integral,
+where $w_\pm=\max(\pm w,0)$. Testing \eqref{ode} on the two sign regions gives
+\[
+ \int ((w_0)_s^2+J_1w_0^2)\varpi\,ds=\rho\int w_0^2\varpi\,ds.
+\]
+Set $l(s)=\varpi(s)^{-1}\int_0^s w_0\varpi\,ds'$. Then $l=O(r^2)$ at each bolt,
+where $r$ is distance to that bolt. On the half-line use the tail integral and
+$\varpi(s+y)/\varpi(s)\le\exp(-\rho sy/2)$ for large $s$, $y\ge0$. Then $l$ is
+bounded and $l_s=w_0-\zeta l$ grows at most linearly. Integration by parts gives
+\[
+ \int w_0^2\varpi\,ds=\int(l_s^2-\zeta_s l^2)\varpi\,ds\ge\rho\int l^2\varpi\,ds,
+ \qquad \int w_0^2\varpi\,ds=-\int(w_0)_s l\varpi\,ds .
+\]
+Cauchy--Schwarz forces $\int J_1w_0^2\varpi\,ds=0$, whereas $J_1>0$ and $w_0=w<0$
+near the first bolt.
+
+If $\ell(t_i)/d_i$ stays bounded, Lemma~\ref{charts} gives a compact limit and
+\eqref{scale} gives, after extraction, $\theta_i=(T-t_i)/d_i^2\to\theta_*\in(0,\infty)$.
+By scale invariance and compact smooth convergence, the minimum $\mu$ of Perelman's
+$\mathcal W$ on the limit at time $\tau\le0$ and scale $\theta_*-\tau$ is the limit of
+$\mu(g(t_i+d_i^2\tau),T-t_i-d_i^2\tau)$. Indeed for densities $\psi^2$ of integral one,
+Jensen and uniform Sobolev give
+\[
+ \int\psi^2\log\psi^2\,dV\le\log\int\psi^4\,dV
+ \le C+2\log\left(1+\int|\nabla\psi|^2\,dV\right).
+\]
+The positive Dirichlet term bounds minimizers in $H^1$; strong $L^3$ compactness
+gives convergence of the entropy integrals. Lower semicontinuity and smooth trials
+give continuity. Thus the limiting minimum is finite and independent of $\tau$
+by monotonicity \cite[\S3.1, (3.4)]{P}. Evolve a terminal minimizer's density by
+conjugate heat backwards. Its $\mathcal W$ lies between the equal minima, so the
+same identity gives a shrinker, contrary to \eqref{ricci} and the first assertion.
+
+If the limsup in \eqref{rates} were finite, \eqref{weighted} would give a
+global Type I bound. The fixed bolt point is Type I singular since
+$|\Rm|(o,t)\ge4/d^2\ge1/(4(T-t))$. By \cite[Definition~1.2 and Theorem~1.4]{EMT},
+dilation about $T$ by $(T-t_i)^{-1}$ gives a shrinking soliton slice at time $-1$
+after extraction. The scale ratio to \eqref{dilation} is bounded above and below
+away from zero by the assumed rate and \eqref{scale}. The slice is therefore a
+complete one-bolt metric with \eqref{ricci}, again a contradiction.
+\end{proof}
+
+Equality in the upper bound for $h$ at the bolt determines the backward limit.
+\begin{lemma}\label{equality}
+On the flow of Lemma~\ref{choice} there are $\hat t_i\uparrow T$ with
+$h(o,\hat t_i)\to1$. Along any such sequence every subsequence has a further
+subsequence of bolt dilations converging for $\tau\le0$ to stationary
+Eguchi--Hanson with bolt radius one.
+\end{lemma}
+\begin{proof}
+Take $\tilde t_i\uparrow T$ with $d(\tilde t_i)^2=o(T-\tilde t_i)$ by \eqref{rates}. On the first
+half of $[\tilde t_i,T]$ choose $\hat t_i$ with $-(d^2)'(\hat t_i)\le2d(\tilde t_i)^2/(T-\tilde t_i)$
+by integration. Use \eqref{area} and pass to increasing times.
+
+Any such limit has one bolt by Lemmas~\ref{charts} and \ref{shrink}. As in
+\cite[proof of Theorem~10.1, (10.10), and Appendix~A, (12.8)]{A}, use the equation
+for $h-1$:
+\begin{equation}\label{heq}
+ h_t=h_{ss}+(3p/a-2z/b)h_s+2B^{-1}(1-h^2)(2p-Z).
+\end{equation}
+Here $1-h\ge0$ solves a homogeneous linear equation with locally bounded potential.
+At the bolt use the auxiliary four-ball $ds^2+(a/2)^2g_{S^3}$ with unit round
+sphere and the same arclength density in the fixed label. Its center is smooth,
+its radial Laplacian supplies the drift $3p/a$ and the remaining radial drift is
+smooth. Equality at the terminal center gives $h=1$ on the whole backward limit by the
+strong principle and continuity. Thus $z=q$.
+
+If $\inf p<0$ in space and time, dilate by $1/B$ along a minimizing sequence as
+in \cite[proof of Theorem~9.1, (9.2)--(9.3)]{A}, now for $p$. On the next
+segment of length $1/4$ in increasing $s$, $3/4\le b\le5/4$. Thus $a\le b$ and \eqref{weighted}
+bound $|a_{ss}|$. A slope bounded away from zero on the negative side forces a
+positive lower bound for the initial $a$, or $a$ becomes negative on a fixed short
+segment. Since $|p|\le2$, the centers stay away from the bolt. Lemma~\ref{charts}
+now gives a negative terminal space-time minimum at a principal orbit. In
+\eqref{system} its reaction is $8v(v-p)/B>0$, a contradiction.
+
+Thus $0\le p\le2$, $0\le z\le q\le1$ and $|U|\le C_0+1$.
+By Lemma~\ref{charts} each slice belongs to Appleton's
+$\mathcal I_{C_0+2}$ \cite[Definition~7.3]{AJ}. The volume bound on
+curvature-controlled balls implies noncollapsing at all scales in the sense
+of \cite[Definitions~7.1--7.2]{AJ}. Hence the ancient flow on $\mathcal O(-2)$
+is stationary Eguchi--Hanson by \cite[Theorem~11.1]{AJ}.
+By \cite[Lemmas~4.1--4.2]{A},
+\begin{equation}\label{eh}
+ b_s=q,\qquad a_s=2-v,\qquad b_{ss}(o)=2,\qquad q\to1,\quad b\to\infty
+ \quad(s\to\infty).
+\end{equation}
+\end{proof}
+
+\section{Convergence to Eguchi--Hanson}
+
+The remaining-time bound excludes a negative limiting inward slope
+on shrinking orbits with $q\to1$.
+\begin{lemma}\label{round}
+On the flow of Lemma~\ref{choice}, along any sequence of principal orbits with
+$b\to0$, $q\to1$, in inward orientation,
+\[
+ \limsup U\le0,\qquad \liminf z\ge0,\qquad p-z\to0.
+\]
+If also $z\to0$, then $k:=u/e\to0$.
+\end{lemma}
+\begin{proof}
+Write $(x_i,t_i)$ for the given points and $b_i=b(x_i,t_i)$.
+Dilate by $b_i^{-2}$ there. Since $q\to1$, the centers admit
+bilateral intervals away from the bolts. In the charts of Lemma~\ref{charts},
+\eqref{system} and the strong principle give $q=1$ on each connected regular
+backward rectangle containing the terminal center, up to the last slice by
+continuity. Thus $p-z\to0$. The same holds on connected segments through the center of uniformly
+bounded rescaled length, separated uniformly from the bolts, with
+rescaled $b$ bounded above and away from zero. They may cross the middle.
+
+Use \cite[proof of Lemma~12.3(ii), pp.~97--98]{A} with all sequences $b\to0$,
+$q\to1$ in place of the exterior sequences there. If the supremum of their
+limiting $U$ values is positive, it is finite by \eqref{signed}; diagonalize
+and dilate to attain it. Every point of the round rectangle is approximated
+by sequences of the same kind, so the terminal center is a space-time maximum.
+On $q=1$ the equation \cite[Appendix~A, pp.~112--113]{A} becomes
+\[
+ U_t=U_{ss}-(z/b)U_s-B^{-1}\big[4z^2(1-z^2)+2U(U+2z^2)\big].
+\]
+The reaction is strictly negative there, a contradiction.
+
+Suppose $z\le-\eta$ at the centers for some $\eta>0$. Reflect to the left half.
+By smooth convergence choose a fixed small $\delta_0>0$ such that at the same
+labels at $t'_i=t_i-\delta_0 b_i^2$ the radii $y_i$ satisfy $y_i/b_i\to c\in(0,\infty)$,
+$q\to1$ and $z<-\eta/2$. Let $m_i$ be the minimum of $b$ from that label to
+the middle at $t'_i$. If $m_i/y_i$ stays bounded below by a positive constant
+on a subsequence, follow this segment in $y_i$ units for length $4/\eta$ or to
+the middle. The rescaled $b$ stays bounded above and away from zero. In a
+subsequential limit $q=1$ by the strong principle from the starting point,
+and $U\le0$ along the segment by the preceding argument. A concave radius
+starting at one with derivative at most $-\eta/2$ can neither stay positive
+for that length nor reach the middle with derivative zero. Smoothness excludes
+a middle at limiting distance zero. Thus $m_i/y_i\to0$. The label and its
+reflection enclose an orbit of radius $m_i$. Since $y_i^2>(2+Jc_*)m_i^2$ for
+large $i$, \eqref{signed} keeps $B>2m_i^2$ at both labels for time $c_*m_i^2$
+while the flow exists. Lemma~\ref{heat} gives $T-t'_i\le c_*m_i^2$, contrary to
+$T-t'_i\ge\delta_0 b_i^2$.
+
+We have $|k|\le2$. From \eqref{system} and $bq_s=u$,
+\begin{equation}\label{quotient}
+\begin{aligned}
+ B(\partial_t-\mathcal L)u&=-(2z^2+10v)u-8eZ,\\
+ B(\partial_t-\mathcal L)v&=4Zu+8ve,\\
+ B(\partial_t-\mathcal L-2(\log e)_s\partial_s)k&=-(2z^2+2v)k+4Zk^2-8Z,\\
+ b(\log e)_s&=-2qk .
+\end{aligned}
+\end{equation}
+For compactness of $k$ even as $q\to1$, normalize $\phi=(1-q)/(1-q(x_i,0))$
+in each dilation. On a smaller fixed rectangle its linear equation from
+\eqref{system} is uniformly parabolic with smoothly bounded coefficients and
+potential $-4q(1+q)/B$. Since $b(\log\phi)_s=-(1+q)k$, the values on each slice
+are mutually comparable. For a nonnegative interior bump $\chi_0$ of integral one
+in the fixed label, put $I=\int\chi_0\phi\,d\tilde\xi$. Integrating the equation by
+parts gives $|I'|\le C\sup\phi\le C I$. Normalization now bounds $\phi$ above
+and away from zero on the slab. Interior parabolic estimates on smaller backward
+rectangles up to the last time give smooth subsequential convergence, hence
+also that of $k$ by the logarithmic derivative identity.
+
+Take the supremum of limiting $|k|$ for $b\to0$, $q\to1$, $z\to0$. If positive,
+diagonalize and dilate at a sequence attaining it. If the middle approaches at
+distance zero, the smooth odd extension of $k$ gives zero there. Otherwise use
+an interval in the inward half. Its limit has $q=1$ and $z\ge0$ throughout the
+backward slab by the sign just proved. As in \cite[proof of Lemma~12.6, p.~101, and (12.10)]{A}, the strong
+principle for $z$ on this round rectangle gives $z\equiv0$ from its
+terminal zero.
+Every point is therefore approximated by sequences in the defining supremum.
+At the positive terminal space-time maximum of $k$ or $-k$ the reaction in
+\eqref{quotient} is $-2|k|/B<0$, a contradiction.
+\end{proof}
+
+A first return of $h(o,t)$ to a fixed level below one would give an ancient
+one-bolt flow with both slopes nonnegative.
+\begin{lemma}\label{return}
+For the flow of Lemma~\ref{choice}, $h(o,t)\to1$ as $t\uparrow T$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{round} there are $0<q_0<1$ with $q_0^2\ge7/8$ and $r_0>0$ such that
+in inward orientation
+\begin{equation}\label{small}
+ b<r_0,\quad q\ge q_0,\quad \min(p,Z)\le0\quad\Longrightarrow\quad |u|\le e/4.
+\end{equation}
+Otherwise take $b\to0$, $q\to1$ with a nonpositive slope. Then $\liminf z\ge0$
+and $p-z\to0$ force $z\to0$, hence $k\to0$.
+
+Fix $q_0<q_1<q_2<1$. On Eguchi--Hanson with bolt radius one take $L_2>2$ with
+$q(L_2)>q_2$. For some $\delta>0$ at all sufficiently late times with $h(o,t)\ge1-\delta$,
+\begin{equation}\label{inside}
+ p,z\ge0\quad(0\le s\le L_2d(t)),\qquad q(L_2d(t),t)\ge q_2 .
+\end{equation}
+Indeed failure for thresholds tending to one gives convergence by Lemma~\ref{equality}
+on the fixed normalized segment. In \eqref{eh}, $b_{ss}>0$ near the bolt,
+$z>0$ on the rest of the segment and $p>0$ throughout.
+
+If the assertion fails, decrease $\delta$ so $\liminf h(o,t)<1-\delta$.
+For all large $i$ take the first $t_i$ after $\hat t_i$ of Lemma~\ref{equality}
+with $h(o,t_i)=1-\delta$. The bolt dilations at $t_i$ subconverge to an ancient one-bolt flow with
+$h(o,0)=1-\delta$. We claim $(t_i-\hat t_i)/d_i^2\to\infty$. Otherwise the
+rescaled $\hat t_i$ subconverge to $\tau_0\le0$ finite, with $h(o,\tau_0)=1$
+by the fixed charts. This excludes $\tau_0=0$. For $\tau_0<0$, \eqref{heq} forces
+$h=1$ at all earlier times. With $\tau_0$ translated to zero, the negative
+minimum argument and classification in Lemma~\ref{equality} give stationary
+Eguchi--Hanson through $\tau_0$. Complete
+bounded-curvature uniqueness \cite[Theorem~1.1]{CZ} gives equality with its stationary
+extension through zero, a contradiction. Thus \eqref{inside} passes to the limit
+at every $\tau\le0$: arclength to each fixed label converges and
+$1\le d(\tau)\le\sqrt{1+16|\tau|}$ in these units.
+
+On this limit $q\ge q_1$ for $s\ge L_2d(\tau)$. Indeed if the space-time infimum
+there is $q_*<q_1$, dilate along a minimizing sequence by the inverse squared
+horizontal radius as in \cite[proof of Theorem~9.1, (9.2)--(9.3)]{A}.
+Since $b\le d+s$, the centers are at least $L_2/(1+L_2)$ from the bolt in the
+new units. Lemma~\ref{charts} gives a regular backward rectangle, in particular
+$q_*>0$. Shrink it so the approximating $q$ are less than $q_2$ throughout.
+Each rectangle lies in the exterior by connectedness: $s-L_2d(\tau)$ is continuous,
+nonnegative at the center, and at every zero \eqref{inside} gives $q\ge q_2$.
+Thus $q_*$ is a terminal space-time minimum with strictly positive reaction
+$4q_*(1-q_*^2)/B$ in \eqref{system}, a contradiction.
+
+By the strong principle and the bolt value, $q<1$ everywhere on the limit.
+Let $m_1'$ be the space-time infimum of both $ep$ and $eZ$. If $m_1'<0$, take
+a minimizing sequence for one fixed component. Its points are exterior by
+\eqref{inside}, with $q\ge q_1$ and $e$ bounded away from zero by bounded slopes.
+At each such point with a negative component, $|k|\le1/4$ by \eqref{small}:
+it is a smooth limit of original points with $b\to0$, $q>q_0$ and a strictly
+negative component. Dilate once more by the inverse squared center radii.
+Lemma~\ref{charts} gives a negative terminal space-time minimum on a regular
+rectangle, with $e>0$ at the center.
+
+For $W=e^{-1}$, \eqref{quotient} gives
+\[
+ G:=B(\partial_t-\mathcal L)W/W=8v+4Zk-8vk^2\ge(15/2)v-1>11/4
+\]
+at the minimum, since $v\ge7/8$. The pair $(p/W,Z/W)$ has diffusion and drift
+$\mathcal L+2(\log W)_s\partial_s$ and reaction matrix $(\mathcal A-G\,\mathrm{Id})/B$.
+The off-diagonal entries are nonnegative and the row sums of $\mathcal A$ are
+$2v-2z^2$ and $8-6v-2z^2$, both at most $11/4$. The other component is at least
+the negative minimum, so the minimizing component has strictly positive reaction
+and nonpositive time derivative, a contradiction. Hence $p,z\ge0$ throughout.
+
+Thus Lemma~\ref{charts} and \eqref{signed} give noncollapsing at all scales
+and membership in $\mathcal I_{C_0+2}$ on every slice
+\cite[Definitions~7.1--7.3]{AJ}. By \cite[Theorem~11.1]{AJ} the flow is
+stationary, contrary to \eqref{area} and $h(o,0)=1-\delta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A]
+Use $\lambda_*$ of Lemma~\ref{choice}. By Lemma~\ref{return} and \eqref{area},
+$(d^2)'\to0$. Integrating to $d(T-)=0$ gives $d^2=o(T-t)$, so
+$(T-t)P(t)\to\infty$ by \eqref{weighted}. For any $t_i\uparrow T$ take the
+subsequence of Lemma~\ref{equality}. Convergence in \eqref{dilation} extends to
+arbitrary fixed forward slabs after further extraction: $d(t_i+d_i^2\tau)^2/d_i^2\to1$
+uniformly for bounded $\tau$ by the derivative bound tending to zero. Use
+\eqref{weighted}, the fixed charts, interior estimates and bounded-curvature
+uniqueness \cite[Theorem~1.1]{CZ}.
+
+Fix $N\ge1$. Choose a finite arclength in the limit with
+$b^2>(2+Jc_*)N^2$ by \eqref{eh}. At $t_i$ take the two reflected orbits at
+this arclength in $d_i$ units. If an intervening orbit has radius $y\le Nd_i$,
+the two labels keep $B>2y^2$ for elapsed time up to $c_*y^2$ while the flow
+exists by \eqref{signed}, for all large $i$. Lemma~\ref{heat} gives
+$T-t_i\le c_*N^2d_i^2$, a contradiction. Thus every orbit with $b\le Nd_i$
+lies in one of two fixed compact radial subbundles in bolt units for all large $i$.
+
+At a spatial curvature maximum, $b/d_i\le\sqrt{\Lambda/4}$ by \eqref{weighted}.
+Reflecting and extracting puts any choice of maxima in the bolt charts with a
+limiting point. Integrating \eqref{eh} from the bolt gives $1-v=b^{-4}$, and
+\eqref{curvature} gives $|\Rm|^2=384b^{-12}$. Comparison with the original bolt
+points puts the limiting maximum on the bolt and gives $d_i^2P(t_i)\to8\sqrt6$.
+Move the base point and rescale \eqref{dilation} by this converging factor.
+
+Suppose $d_i^2(|R|+|E|)\ge\varepsilon>0$ at points on a sequence $t_i\uparrow T$.
+Extract the bolt limit along this sequence. Since $|R|+|E|\le6|\Rm|$,
+\eqref{weighted} gives $b/d_i\le\sqrt{6\Lambda/\varepsilon}$ at these points.
+Taking $N=\max\{1,\sqrt{6\Lambda/\varepsilon}\}$ above puts them, after reflection,
+in a compact subset of the Ricci-flat limit charts, a contradiction.
+Divide by $d_i^2P(t_i)\ge4$.
+\end{proof}
+
+\section{The free involution}
+
+The antipodal map on the base lifts to both disk bundles without interchanging them.
+\begin{proof}[Proof of Corollary~B]
+The antiunitary map $\mathcal J(z_0,z_1)=(-\bar z_1,\bar z_0)$ on $\mathbb C^2$
+satisfies $\mathcal J^2=-\mathrm{Id}$ and takes a complex line to its orthogonal complement.
+In a local unit frame $\mathbf v$ of the tautological line, the induced map on
+$\mathcal O(-2)$ sends $\alpha_1\mathbf v^{\otimes2}$ to
+$\bar\alpha_1(\mathcal J\mathbf v)^{\otimes2}$ for $\alpha_1\in\mathbb C$.
+This is independent of the frame, smooth, antilinear and isometric on fibers,
+and squares to the identity. It covers the antipodal
+isometry of $\mathbb{CP}^1$, so has no fixed point. On the unit circle bundle
+$S^3/\{\pm\mathrm{Id}\}$ it is a round isometry reversing the unit Hopf field.
+Thus it pulls the round dual $\omega$ back to $-\omega$ and fixes $\pi_H^*g_F$.
+Apply it on both halves. It is independent of the collar coordinate, so the
+identity gluing gives a smooth free involution $\iota$ preserving every metric
+\eqref{metric}, in particular the flow of Theorem~A.
+
+Orient the double by the bundle orientation on the first half and its opposite
+on the second. The disjoint bolts $\Sigma_1,\Sigma_2$ have self-intersections
+$-2,2$, so their classes form a basis of $H_2(M;\mathbb Q)$. The antipodal maps
+give $\iota_*=-\mathrm{Id}$ on this group. Since
+$\deg(\iota)\,\Sigma_1\cdot\Sigma_1=\iota_*[\Sigma_1]\cdot\iota_*[\Sigma_1]\ne0$
+and the right side equals $\Sigma_1\cdot\Sigma_1$, the quotient $M_0$ is orientable.
+It is closed with $\pi_1(M_0)=\mathbb Z_2$ by simple connectivity upstairs.
+Transfer gives $H_2(M_0;\mathbb Q)=0$, whereas $H_2(M_0;\mathbb F_2)$ surjects
+onto $\Tor(H_1(M_0;\mathbb Z),\mathbb F_2)=\mathbb F_2$ by universal coefficients.
+
+The descended flow has maximal time $T$ since an extension would lift. The
+surjective local isometry preserves the maxima \eqref{maxima}. Given $\varepsilon>0$,
+choose $t_\varepsilon<T$ so $\max_M|R|(\cdot,t)\le\varepsilon P(t)$ thereafter
+by Theorem~A. Then $S(t)\le S(t_\varepsilon)+\varepsilon K(t)$ for $t\ge t_\varepsilon$.
+Since $K(t)\ge P(t)\to\infty$, the lower limit of $K(t)/(1+S(t))$ is at least
+$1/\varepsilon$ for every $\varepsilon>0$.
+\end{proof}
+
+\section{Energy and homology of dilation limits}
+
+We use the energy gap also on a quotient by a finite group acting freely and isometrically.
+\begin{lemma}\label{energy}
+Let $g(t)$ be a Ricci flow on a closed four-manifold for $0\le t<T<\infty$.
+If $Q_i=K(t_i)\to\infty$ and $S(t_i)/Q_i\to0$, a subsequence of \eqref{running}
+converges smoothly to a stationary complete Ricci-flat ALE four-manifold
+$(X,g_\infty,x)$ with $|\Rm|(x)=1$ and one end. For link $S^3/\Gamma$,
+\begin{equation}\label{gap}
+ 16\pi^2\le\mathcal E(X):=\int_X|\Rm|^2\,dV
+ =32\pi^2\left(\chi(X)-\frac1{|\Gamma|}\right)<32\pi^2\chi(X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Pass to centers in one component. Then $\sigma_i\to T$ by smoothness and the
+curvature of \eqref{running} is bounded by one throughout its past. By
+\cite[\S4.2, Corollary]{P} there is a complete smooth pointed ancient limit
+with unit curvature norm at $(x,0)$. Its scalar curvature vanishes since
+$|R|\le S(t_i)/Q_i$ after dilation. Thus $(\partial_\tau-\Delta)R=2|\Ric|^2$
+and continuity give Ricci-flatness through zero.
+
+Fix $r>0$. For large $i$, $\hat r_i=r/\sqrt{Q_i}\le1$ and $R(\cdot,\sigma_i)\le S(t_i)\le\hat r_i^{-2}$.
+By \cite[Theorems~D$^*$ and E$^*$, (1.17)]{Y} with upper radius one,
+\[
+ \Vol_{g(\sigma_i)} B_{g(\sigma_i)}(x_i,\hat r_i)\ge\nu\hat r_i^4,
+ \qquad \nu=(2^7 A_1+2B_1)^{-2}>0,
+\]
+where $A_1,B_1$ are the finite-time Sobolev constants of that component.
+Hence $\Vol_{g_\infty} B_{g_\infty}(x,r)\ge\nu r^4$ for every $r$. Indeed, smooth
+convergence on a larger ball compares distances from the center up to factors
+tending to one, since an escaping curve must first reach the boundary. Distance
+spheres are null as exponential images of subsets of tangent spheres.
+
+Thus $X$ is noncompact with Euclidean volume growth by Bishop--Gromov. Rescale
+each such ball to unit radius. The Ricci bound is zero and the volume exceeds
+$\nu/2$, so \cite[Theorem~1.13]{CN} bounds the average of $|\Rm|^2$ on the unit ball.
+Its volume is at most the Euclidean unit ball volume $\omega_4$. Scale invariance
+and $r\to\infty$ give finite energy. Two distinct ends would give a line by taking
+limits of minimizing segments joining points escaping in the two ends and crossing
+a compact separating set. Cheeger--Gromoll splitting would
+give a Ricci-flat three-dimensional factor, hence flatness, a contradiction.
+Thus there is one end. By \cite[Theorem~1.5 and Remarks~1.8(1)]{BKN} the metric
+is ALE of order four with derivatives.
+
+Use ALE Gauss--Bonnet \cite[(7.2)]{TV}. In the Ricci-flat case the squared
+Hilbert--Schmidt norm of the Weyl operator is $|\Rm|^2/4$. The interior Euler
+density is $|\Rm|^2/(32\pi^2)$; the outer boundary term tends to $1/|\Gamma|$
+by $C^2$ convergence of the rescaled annulus and the Euclidean ball formula.
+A large truncation has Euler characteristic $\chi(X)$ by the end collar.
+For a nonorientable truncation apply the formula on its orientation cover and
+divide by two. The difference in parentheses in \eqref{gap} is positive by
+nonflatness. It is a positive integer for $|\Gamma|=1$ and at least $1/2$ otherwise.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~C\textup{(i)}]
+The ratio hypothesis gives both assumptions of Lemma~\ref{energy}. For each large
+radial truncation $D$ with $Y=\partial D=S^3/\Gamma$, convergence on a larger
+domain embeds $D$ in $M$. Give $D$ the induced orientation and extend it to
+$X$ by the collar, which also gives a deformation retraction onto $D$.
+
+By transfer $H_1(Y;\mathbb Q)=H_2(Y;\mathbb Q)=0$. Mayer--Vietoris with the
+closed complement therefore injects $H_2(D;\mathbb Q)$ into $H_2(M;\mathbb Q)=0$.
+
+Lift $x$ to $\tilde x$ in the universal Riemannian cover
+$(\widetilde X,\tilde g_\infty)$ of $(X,g_\infty)$. For any $n_0$ distinct deck
+transformations let $L_3$ bound their displacements of $\tilde x$.
+Off the cut locus lift $B_{g_\infty}(x,r)$ by the unique minimizing segments from $x$.
+The translates of these lifts are disjoint up to a null set and lie in
+$B_{\tilde g_\infty}(\tilde x,r+L_3)$. Bishop--Gromov gives
+\[
+ n_0\Vol B_{g_\infty}(x,r)\le\Vol B_{\tilde g_\infty}(\tilde x,r+L_3)
+ \le\omega_4(r+L_3)^4 .
+\]
+The ALE volume ratio is $1/|\Gamma|$, so $r\to\infty$ gives $n_0\le|\Gamma|$.
+Thus $\pi_1(X)$ is finite and $H^1(D;\mathbb Q)=0$. Since $D,Y$ are connected,
+the pair sequence now gives $H^1(D,Y;\mathbb Q)=H^0(D,Y;\mathbb Q)=0$.
+By duality $b_3(D)=b_4(D)=0$,
+so $D$ has the rational homology of a point and $\chi(X)=1$.
+
+Use integral coefficients and put $n_j=|H_j(D)|$ for $j=1,2$, both finite.
+Since $H_2(Y)=H^1(Y)=0$, the pair sequence gives
+\[
+ 0\to H_2(D)\to H_2(D,Y)\to H_1(Y)\to H_1(D)\to H_1(D,Y)\to0 .
+\]
+By duality and universal coefficients the relative groups have orders $n_1,n_2$,
+respectively, since $b_2(D)=b_3(D)=0$. Hence
+$|\Gamma/[\Gamma,\Gamma]|=|H_1(Y)|=(n_1/n_2)^2$, an integral square by reduction
+to lowest terms. In \eqref{gap} positivity excludes order one. Groups of order
+two or three are cyclic with nonsquare order. Thus $|\Gamma|\ge4$, proving the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~C\textup{(ii)}]
+The finitely generated $H_2(M;\mathbb Z)$ has rank zero. For each prime $\mathfrak p$,
+universal coefficients inject its tensor product with $\mathbb F_{\mathfrak p}$ into
+$H_2(M;\mathbb F_{\mathfrak p})=0$. Any prime divisor of its order would give a
+nonzero tensor product, so $H_2(M;\mathbb Z)=0$.
+
+If the running ratio is unbounded, choose times along which it tends to infinity.
+By part (i) a large truncation of the nonflat Ricci-flat ALE limit embeds in $M$.
+Its interior is open and diffeomorphic to $X$: compress the infinite radial collar
+into a finite one by a smooth increasing diffeomorphism equal to the identity near
+its inner end. Thus this open set carries a complete nonflat Einstein ALE metric,
+contrary to \cite[Theorem~6.1]{Z} (proof due to Bamler). Take $C$ to be the least
+positive integer bounding the ratio; it depends only on $g(0),T$ by uniqueness
+\cite[Theorem~14.1]{H}.
+\end{proof}
+
+\section{Free circle actions}
+
+\begin{proof}[Proof of Theorem~D]
+If $K/(1+S)$ is unbounded, choose $t_i$ along which it tends to infinity.
+Then $Q_i\to\infty$, $S(t_i)/Q_i\to0$. Apply Lemma~\ref{energy} and set
+$g_i=Q_i g(\sigma_i)$. Take a connected compact radial truncation $D\subset X$
+containing $x$ in its interior with $|\Rm|<1/2$ on $\partial D$, by decay on
+the end. Its images $D_i$ contain $x_i$ in their interiors and have
+$|\Rm_{g_i}|<3/4$ on their boundaries for large $i$. The connected circle orbit
+of $x_i$ has curvature norm one, so lies in $D_i$. By smooth convergence
+$D_i\subset B_{g_i}(x_i,L_4)$, with $L_4$ twice the intrinsic diameter of
+$(D,g_\infty)$ plus one.
+
+Now set $n_*=2\chi(X)$, a positive integer by \eqref{gap}. The subgroup of this
+order acts freely. Its quotient $\Pi:M\to\bar M$ is a Riemannian covering of
+degree $n_*$ at every time, giving a closed quotient flow $\bar g(t)$ with the
+same maxima $K,S$. Thus $(\bar x_i,\sigma_i)=(\Pi(x_i),\sigma_i)$ attains $Q_i$.
+Apply Lemma~\ref{energy} to this fixed quotient. On a further subsequence
+$(\bar M,\bar g_i,\bar x_i)$, $\bar g_i=Q_i\bar g(\sigma_i)$, converges to
+$(\bar X,\bar g_\infty,\bar x)$ with $\mathcal E(\bar X)\ge16\pi^2$.
+
+Fix $r>0$. Lift a minimizing segment of length less than $r$ ending at
+$\bar x_i$ from any lift of its initial point. The lifted endpoint lies
+on the orbit of $x_i$, so
+\[
+ \Pi^{-1}B_{\bar g_i}(\bar x_i,r)\subset B_{g_i}(x_i,r+L_4).
+\]
+The curvature integral over the preimage is $n_*$ times that downstairs.
+For fixed $r$, smooth convergence and nullity of distance spheres give
+\[
+ n_*\int_{B_{\bar g_\infty}(\bar x,r)}|\Rm|^2\,dV
+ \le\int_{B_{g_\infty}(x,r+L_4)}|\Rm|^2\,dV .
+\]
+Letting $r\to\infty$ yields
+\[
+ 32\pi^2\chi(X)=16\pi^2 n_*\le n_*\mathcal E(\bar X)\le\mathcal E(X)<32\pi^2\chi(X),
+\]
+a contradiction. As in Theorem~C(ii), the least positive integer bounding the ratio
+depends only on $g(0),T$. By scalar evolution $R(\cdot,t)\ge\min_M R(\cdot,0)$.
+An upper scalar bound therefore bounds $S$, hence $K$, and the flow extends by
+\cite[Theorem~14.1]{H}.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{A}
+A.~Appleton, \emph{Eguchi--Hanson singularities in $U(2)$-invariant Ricci flow}, arXiv:1903.09936v1 (2019).
+\bibitem{AJ}
+A.~Appleton, \emph{Eguchi--Hanson singularities in $U(2)$-invariant Ricci flow},
+Peking Math. J. \textbf{6} (2023), 1--141.
+\bibitem{BGI}
+E.~Bahuaud, C.~Guenther and J.~Isenberg, \emph{Convergence stability for Ricci flow}, arXiv:1805.00539v1 (2018).
+\bibitem{BKN}
+S.~Bando, A.~Kasue and H.~Nakajima, \emph{On a construction of coordinates at infinity on manifolds with fast curvature decay and maximal volume growth}, Invent. Math. \textbf{97} (1989), 313--349.
+\bibitem{CGT}
+J.~Cheeger, M.~Gromov and M.~Taylor, \emph{Finite propagation speed, kernel estimates for functions of the Laplace operator, and the geometry of complete Riemannian manifolds}, J. Differential Geom. \textbf{17} (1982), 15--53.
+\bibitem{CN}
+J.~Cheeger and A.~Naber, \emph{Regularity of Einstein manifolds and the codimension 4 conjecture}, arXiv:1406.6534v10 (2015).
+\bibitem{CZ}
+B.-L.~Chen and X.-P.~Zhu, \emph{Uniqueness of the Ricci flow on complete noncompact manifolds}, arXiv:math/0505447v3 (2005).
+\bibitem{EMT}
+J.~Enders, R.~M\"uller and P.~M. Topping, \emph{On Type I singularities in Ricci flow}, arXiv:1005.1624v2 (2011).
+\bibitem{H}
+R.~S. Hamilton, \emph{Three-manifolds with positive Ricci curvature}, J. Differential Geom. \textbf{17} (1982), 255--306.
+\bibitem{KL}
+B.~Kleiner and J.~Lott, \emph{Notes on Perelman's papers}, arXiv:math/0605667v5 (2013).
+\bibitem{P}
+G.~Perelman, \emph{The entropy formula for the Ricci flow and its geometric applications}, arXiv:math/0211159v1 (2002).
+\bibitem{T}
+P.~M. Topping, \emph{Remarks on Hamilton's compactness theorem for Ricci flow}, arXiv:1110.3714v1 (2011).
+\bibitem{TV}
+G.~Tian and J.~Viaclovsky, \emph{Bach-flat asymptotically locally Euclidean metrics}, Invent. Math. \textbf{160} (2005), 357--415; arXiv:math/0310302v3 (2005).
+\bibitem{Y}
+R.~Ye, \emph{The logarithmic Sobolev inequality along the Ricci flow}, arXiv:0707.2424v4 (2007).
+\bibitem{Z}
+Y.~Zhang, \emph{A compactness theorem for four-dimensional shrinking gradient Ricci solitons}, arXiv:1706.03163v2 (2017).
+\end{thebibliography}
+\end{document}
